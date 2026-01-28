@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DocumentService > suppressSummary > should delete pages of PageSection summary 1`] = `
+"!!--- PAGE 1 ---!!
+!!--- PAGE 2 ---!!
+!!--- PAGE 3 ---!!
+p3
+!!--- PAGE 4 ---!!
+!!--- PAGE 5 ---!!
+!!--- PAGE 6 ---!!
+!!--- PAGE 7 ---!!
+p7
+!!--- PAGE 8 ---!!
+p8
+!!--- PAGE 9 ---!!
+p9
+!!--- PAGE 10 ---!!
+p10
+"
+`;

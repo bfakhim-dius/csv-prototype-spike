@@ -1,0 +1,17 @@
+{{commonInstructions}}
+1. The brief is related to the following matter.
+{{outline}}
+2. Write a circumstances section suitable for a Form 38. The scope of the circumstances in which a
+death occurred will vary based on the facts of each case. This will include a detailed
+description of events in the 24 - 48 hours before the death.
+3. {{referencePrompt}}
+4. DO NOT produce references unless directly embedded within a sentence.
+5. The section should be carefully written prose paying close attention to the relevant instructions
+as detailed in the attached coronial law practice manual.
+6. The section should be chronological.
+7. The section should not open with the fatal accident.
+8. Always use the active voice. Phrase the text so that it is clearly active voice.
+9. Do not determine cause of death in this section.
+10. Always refer to people using their full name (that is, first and last names) using normal sentence capitalisation (First Last).
+Titles can only be used for professional titles (for example "Dr") with the person's full name. Titles to never use are "Mr", "Mrs", "Miss" and "Ms".
+11. Return the completed circumstances section in <circumstancesSection> tags.

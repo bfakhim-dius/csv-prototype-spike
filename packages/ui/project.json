@@ -1,0 +1,105 @@
+{
+  "name": "@wwpse-anz-coronator/ui",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/ui/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "dependsOn": ["lint", "compile", "bundle", "test"],
+      "options": {
+        "outputPath": "dist/packages/ui"
+      }
+    },
+    "bundle": {
+      "executor": "@nx/vite:build",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/packages/ui/bundle"
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production"
+        }
+      }
+    },
+    "compile": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}/tsc"],
+      "options": {
+        "command": "tsc --build tsconfig.app.json",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "load-runtime-config": {
+      "executor": "nx:run-commands",
+      "metadata": {
+        "description": "Load runtime config from your deployed stack for dev purposes."
+      },
+      "options": {
+        "command": "aws s3api get-object --bucket $(aws cloudformation describe-stacks --query \"Stacks[?StackName=='${STAGE}-${AWS_REGION}-test'][].Outputs[?contains(OutputKey, 'WebsiteBucketName')].OutputValue\" --output text) --key runtime-config.json ./packages/ui/public/runtime-config.json"
+      }
+    },
+    "preview": {
+      "dependsOn": ["build"],
+      "executor": "@nx/vite:preview-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "@wwpse-anz-coronator/ui:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "@wwpse-anz-coronator/ui:build:development"
+        },
+        "production": {
+          "buildTarget": "@wwpse-anz-coronator/ui:build:production"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/vite:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "@wwpse-anz-coronator/ui:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "@wwpse-anz-coronator/ui:build:development",
+          "hmr": true
+        },
+        "production": {
+          "buildTarget": "@wwpse-anz-coronator/ui:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "@wwpse-anz-coronator/ui:build",
+        "spa": true
+      }
+    },
+    "test": {
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
+      "options": {
+        "reportsDirectory": "../../coverage/packages/ui"
+      }
+    },
+    "lint": {
+      "executor": "@gitopslovers/nx-biome:biome-lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["packages/ui/src/"],
+        "write": false,
+        "unsafe": false
+      }
+    }
+  }
+}

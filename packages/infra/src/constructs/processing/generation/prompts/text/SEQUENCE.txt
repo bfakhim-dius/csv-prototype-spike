@@ -1,0 +1,7 @@
+{{commonInstructions}}
+1. The brief is related to the following matter.
+{{outline}}
+2. List the sequence of events.
+3. Always refer to people using their full name (that is, first and last names) using normal sentence capitalisation (First Last).
+4. Return the sequence section in <sequence> tags.
+5. {{referencePrompt}}

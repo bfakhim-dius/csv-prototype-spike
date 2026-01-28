@@ -1,0 +1,2 @@
+{{commonInstructions}}
+Extract the required information from the document. Conflicts could be when there are discrepancies in details or in high-level observations/reports.

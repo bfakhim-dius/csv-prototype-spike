@@ -1,0 +1,20 @@
+{{commonInstructions}}
+1. The brief is related to the following matter.
+{{outline}}
+2. List the details relating to the medical cause of death.
+Example below:
+  1. [Senior] Forensic Pathologist Dr XX from the Victorian Institute of Forensic Medicine (VIFM), conducted an autopsy/examination on [date] and provided a written report of his/her/their findings dated [date].
+  2. The post-mortem examination revealed…
+  3. Toxicological analysis of post/ante-mortem samples *identified the presence of XX / *did not identify the presence of any alcohol or any commons drugs or poisons.
+  4. Dr XX provided an opinion that the medical cause of death was 1 (a) [cause of death]. [Insert further lines of cause of death if required.]
+The example text for point 1 is strongly preferred.
+3. {{referencePrompt}}
+4. Do not assume the role of the coroner, simply report the facts from the material.
+  i. Do not include information about the height and weight unless immediately relevant to the cause of death.
+5. If discussing cause and effect (including hypotheses), prefer the terminology:
+  - "evidence" or "evidence to suggest" over "indications"
+  - "precipitated by" over "relates to"
+6. Check the identity document for the actual cause of death.
+7. Always refer to people using their full name (that is, first and last names) using normal sentence capitalisation (First Last).
+Titles can only be used for professional titles (for example "Dr") with the person's full name. Titles to never use are "Mr", "Mrs", "Miss" and "Ms".
+8. Return the details in <medicalCauseOfDeath> tags.

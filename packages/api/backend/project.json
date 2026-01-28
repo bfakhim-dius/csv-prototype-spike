@@ -1,0 +1,63 @@
+{
+  "name": "@wwpse-anz-coronator/api-backend",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/api/backend/src",
+  "projectType": "library",
+  "tags": [],
+  "metadata": {
+    "apiName": "api",
+    "apiType": "trpc"
+  },
+  "targets": {
+    "build": {
+      "dependsOn": ["lint", "compile", "test", "bundle"]
+    },
+    "bundle": {
+      "cache": true,
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/api/backend/bundle"],
+      "options": {
+        "command": "esbuild packages/api/backend/src/router.ts --bundle --outfile=dist/packages/api/backend/bundle/index.mjs --platform=node --format=esm --sourcemap --banner:js=\"import { createRequire } from 'module';const require = createRequire(import.meta.url);\" --main-fields=module,main"
+      }
+    },
+    "compile": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/api/backend/tsc"],
+      "options": {
+        "command": "tsc --build tsconfig.lib.json",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "POWERTOOLS_DEV=true POWERTOOLS_LOG_LEVEL=DEBUG tsx --watch --watch-preserve-output --tsconfig tsconfig.lib.json src/local-server.ts"
+        ],
+        "cwd": "packages/api/backend"
+      }
+    },
+    "test": {
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
+      "options": {
+        "reportsDirectory": "../../../coverage/packages/api/backend"
+      }
+    },
+    "lint": {
+      "executor": "@gitopslovers/nx-biome:biome-lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["packages/api/backend/src/"],
+        "write": false,
+        "unsafe": false
+      }
+    },
+    "cli": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "POWERTOOLS_DEV=true POWERTOOLS_LOG_LEVEL=DEBUG npx tsx --tsconfig packages/api/backend/tsconfig.lib.json node_modules/.bin/trpc-cli packages/api/backend/src/router.ts"
+      }
+    }
+  }
+}

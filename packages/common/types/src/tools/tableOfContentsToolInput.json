@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Content": {
+      "properties": {
+        "documentSection": {
+          "$ref": "#/definitions/DocumentSection",
+          "description": "The type of document. The following types are available:\n- TitlePage: A title page solely introduces the organisation that prepared the document.\n- TableOfContentsPage: A table of contents page contains a table of contents.\n- BlankPage: A blank page is a page that has no substantive content. It may indicate it has intentionally been left blank.\n- SummaryPage: A summary page is a page that forms part of a summary.\n- StatementPage: A statement page is a page that forms part of a statement from an individual.\n- AutopsyReportPage: An autopsy report page is a page that forms part of an autopsy report.\n- ToxicologyReportPage: A toxicology report page is a page that forms part of a toxicology report.\n- MiscellaneousPage: A miscellaneous page is a page that does not fall into any of the other categories."
+        },
+        "page": {
+          "description": "The page number of the page.",
+          "type": "number"
+        },
+        "title": {
+          "description": "A suitable title for the content of the page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DocumentSection": {
+      "enum": [
+        "TitlePage",
+        "TableOfContentsPage",
+        "BlankPage",
+        "SummaryPage",
+        "StatementPage",
+        "AutopsyReportPage",
+        "ToxicologyReportPage",
+        "MiscellaneousPage"
+      ],
+      "type": "string"
+    }
+  },
+  "properties": {
+    "contents": {
+      "description": "A list of content items. Create one content item per page in the input document.",
+      "items": {
+        "$ref": "#/definitions/Content"
+      },
+      "type": "array"
+    }
+  },
+  "type": "object"
+}

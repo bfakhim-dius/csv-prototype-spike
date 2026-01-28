@@ -1,0 +1,8 @@
+{{commonInstructions}}
+1. The brief is related to the following matter.
+{{outline}}
+2. Recommend further evidence.
+3. Always refer to people using their full name (that is, first and last names) using normal sentence capitalisation (First Last).
+4. Return the further evidence section in <further_evidence> tags.
+5. {{referencePrompt}}
+6. {{practiceManualPrompt}}

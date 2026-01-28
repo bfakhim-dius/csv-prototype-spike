@@ -1,0 +1,5 @@
+{
+  "bumpFiles": [{ "filename": "package.json", "type": "json" }, { "filename": "manifest.json", "type": "json" }],
+  "commitUrlFormat": "{{repository}}/commit/{{hash}}",
+  "compareUrlFormat": "{{previousTag}}...{{currentTag}}"
+}

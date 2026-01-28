@@ -1,0 +1,174 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowLogDeliveryActions",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogDelivery",
+        "logs:DeleteLogDelivery",
+        "logs:GetLogDelivery",
+        "logs:ListLogDeliveries",
+        "logs:UpdateLogDelivery"
+      ],
+      "Resource": ["*"]
+    },
+    {
+      "Sid": "AllowKMSKeyCreation",
+      "Effect": "Allow",
+      "Action": ["kms:CreateKey"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/App": "{APP}",
+          "aws:RequestTag/Stage": "{STAGE}"
+        }
+      }
+    },
+    {
+      "Sid": "AllowRequestingCertificates",
+      "Effect": "Allow",
+      "Action": ["acm:RequestCertificate"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/App": "{APP}",
+          "aws:RequestTag/Stage": "{STAGE}"
+        }
+      }
+    },
+    {
+      "Sid": "LetWafUseAnyIPSetInTheAccountRegion",
+      "Effect": "Allow",
+      "Action": ["wafv2:CreateWebACL", "wafv2:UpdateWebACL"],
+      "Resource": [
+        "arn:aws:wafv2:{REGION}:{ACCOUNT}:regional/ipset/*",
+        "arn:aws:wafv2:{REGION}:{ACCOUNT}:regional/managedruleset/*"
+      ]
+    },
+    {
+      "Sid": "AllowWebAclOnApiGateway",
+      "Effect": "Allow",
+      "Action": "apigateway:SetWebACL",
+      "Resource": [
+        "arn:aws:apigateway:{REGION}:{ACCOUNT}:/restapis/*/stages",
+        "arn:aws:apigateway:{REGION}:{ACCOUNT}:/restapis/*/stages/{STAGE}"
+      ]
+    },
+    {
+      "Sid": "AllowACMRequestsForHostedZone",
+      "Effect": "Allow",
+      "Action": ["acm:RequestCertificate", "acm:DeleteCertificate"],
+      "Resource": "*",
+      "Condition": {
+        "Null": {
+          "acm:DomainNames": "false"
+        },
+        "ForAllValues:StringLike": {
+          "acm:DomainNames": ["{DOMAIN}", "*.{DOMAIN}"]
+        }
+      }
+    },
+    {
+      "Sid": "AllowChangeRoutesWhereDomainNameMatchesWildcardWithSuffix",
+      "Effect": "Allow",
+      "Action": "route53:ChangeResourceRecordSets",
+      "Resource": "*",
+      "Condition": {
+        "Null": {
+          "route53:ChangeResourceRecordSetsNormalizedRecordNames": "false"
+        },
+        "ForAllValues:StringLike": {
+          "route53:ChangeResourceRecordSetsNormalizedRecordNames": ["{DOMAIN}", "*.{DOMAIN}"]
+        }
+      }
+    },
+    {
+      "Sid": "AllowCreationWithTags",
+      "Effect": "Allow",
+      "Action": [
+        "kms:CreateKey",
+        "codepipeline:CreatePipeline",
+        "ec2:CreateVpc",
+        "ec2:CreateVpcEndpoint",
+        "ec2:CreateSecurityGroup",
+        "ec2:CreateRouteTable",
+        "ec2:CreateRoute",
+        "ec2:CreateSnapshot",
+        "ec2:CreateSubnet",
+        "ec2:CreateFlowLogs",
+        "ec2:CreateVerifiedAccessTrustProvider",
+        "ec2:CreateVerifiedAccessInstance",
+        "ec2:CreateVerifiedAccessGroup",
+        "ec2:CreateVerifiedAccessEndpoint"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Stage": "{STAGE}",
+          "aws:RequestTag/App": "{APP}"
+        }
+      }
+    },
+    {
+      "Sid": "AllowVerifiedAccess",
+      "Effect": "Allow",
+      "Action": ["verified-access:AllowVerifiedAccess"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowTaggingWhenNotTagged",
+      "Effect": "Allow",
+      "Action": ["acm:AddTagsToCertificate"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Stage": "{STAGE}",
+          "aws:RequestTag/App": "{APP}"
+        },
+        "Null": {
+          "aws:ResourceTag/Stage": "true",
+          "aws:ResourceTag/App": "true"
+        }
+      }
+    },
+    {
+      "Sid": "AllowCognitoIdentity",
+      "Effect": "Allow",
+      "Action": [
+        "cognito-idp:*UserPool",
+        "cognito-idp:*UserPoolClient",
+        "cognito-identity:*IdentityPool",
+        "cognito-identity:*IdentityPoolRoles",
+        "cognito-identity:TagResource",
+        "cognito-idp:*UserPool",
+        "cognito-idp:TagResource",
+        "cognito-idp:GetUserPoolMfaConfig",
+        "cognito-idp:*UserPoolDomain",
+        "cognito-idp:*IdentityProvider",
+        "cognito-idp:*Group"
+      ],
+      "Resource": [
+        "arn:aws:cognito-idp:{REGION}:{ACCOUNT}:userpool/*",
+        "arn:aws:cognito-identity:{REGION}:{ACCOUNT}:identitypool/*"
+      ]
+    },
+    {
+      "Sid": "AllowTaggingForEc2OnlyOnCreate",
+      "Effect": "Allow",
+      "Action": ["ec2:CreateTags"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Stage": "{STAGE}",
+          "aws:RequestTag/App": "{APP}"
+        },
+        "Null": {
+          "aws:ResourceTag/Stage": "true",
+          "aws:ResourceTag/App": "true",
+          "ec2:CreateAction": false
+        }
+      }
+    }
+  ]
+}

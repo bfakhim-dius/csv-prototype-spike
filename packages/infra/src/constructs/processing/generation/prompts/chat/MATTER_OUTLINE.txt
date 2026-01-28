@@ -1,0 +1,2 @@
+{{commonInstructions}}
+Extract the required information from the document.

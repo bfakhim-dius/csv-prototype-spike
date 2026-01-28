@@ -1,0 +1,17 @@
+{{commonInstructions}}
+1. The brief is related to the following matter.
+{{outline}}
+2. The pro forma is:
+  1.	XX’s death was reported to the Coroner as it fell within the definition of a reportable death in the Coroners Act 2008 (the Act). Reportable deaths include deaths that are unexpected, unnatural or violent or result from accident or injury. *The death of a person in care or custody is a mandatory report to the Coroner, even if the death appears to have been from natural causes. [delete if not in care or custody]
+  2.	The role of a coroner is to independently investigate reportable deaths to establish, if possible, identity, medical cause of death, and surrounding circumstances. Surrounding circumstances are limited to events which are sufficiently proximate and causally related to the death. The purpose of a coronial investigation is to establish the facts, not to cast blame or determine criminal or civil liability.
+  3.	Under the Act, coroners also have the important functions of helping to prevent deaths and promoting public health and safety and the administration of justice through the making of comments or recommendations in appropriate cases about any matter connected to the death under investigation.
+  4.	Victoria Police assigned an officer to be the Coronial Investigator for the investigation of XX’s death. The Coronial Investigator conducted inquiries on my behalf, including taking statements from witnesses – such as family, the forensic pathologist, treating clinicians and investigating officers – and submitted a coronial brief of evidence.
+  5.	This finding draws on the totality of the coronial investigation into the death of XX YY including evidence contained in the coronial brief. Whilst I have reviewed all the material, I will only refer to that which is directly relevant to my findings or necessary for narrative clarity. In the coronial jurisdiction, facts must be established on the balance of probabilities.
+3. Using the pro forma, ensure that names, dates, and other details are adjusted to relate to the matter details.
+  i. Emit the pro forma verbatim
+  ii. Modify paragraph 4 -- remove sources like ‘family’ or ‘treating clinicians’ if there are no statements from them.
+  a) {{referencePrompt}}
+4. Return the pro forma in <proForma> tags.
+5. Use "Coronial investigator" instead of "Coroner's Investigator".
+6. Always refer to people using their full name (that is, first and last names) using normal sentence capitalisation (First Last).
+Titles can only be used for professional titles (for example "Dr") with the person's full name. Titles to never use are "Mr", "Mrs", "Miss" and "Ms".

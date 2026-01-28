@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "cause": {
+      "description": "The cause of death.",
+      "type": "string"
+    },
+    "dob": {
+      "description": "The date of birth of the deceased.",
+      "type": "string"
+    },
+    "dod": {
+      "description": "The date of death of the deceased.",
+      "type": "string"
+    },
+    "firstName": {
+      "description": "The first name of the deceased.",
+      "type": "string"
+    },
+    "fullName": {
+      "description": "The full name of the deceased.",
+      "type": "string"
+    },
+    "gender": {
+      "description": "The gender of the deceased.",
+      "type": "string"
+    },
+    "lastName": {
+      "description": "The last name of the deceased.",
+      "type": "string"
+    },
+    "location": {
+      "description": "The place or location of death.",
+      "type": "string"
+    },
+    "snok": {
+      "description": "The senior next of kin (SNOK).",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

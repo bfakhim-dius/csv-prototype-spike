@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Conflict": {
+      "properties": {
+        "summary": {
+          "description": "A summary of the conflict. A conflict is when the document contains multiple versions of events or facts. The user should be able to understand the difference between variants from this summary.",
+          "type": "string"
+        },
+        "variants": {
+          "description": "A list of variants that are conflicting. A variant is one version of events or facts. Include all variants, even if duplicate.",
+          "items": {
+            "$ref": "#/definitions/Variant"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Variant": {
+      "properties": {
+        "originalText": {
+          "description": "The original text for this variant. This text is verbatim from the input.",
+          "type": "string"
+        },
+        "pages": {
+          "description": "The page IDs that contain the original text. Pay close attention to the page tags as these ids MUST EXACTLY match where the originalText is derived.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source": {
+          "description": "The identify of the author of the original text.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "properties": {
+    "conflicts": {
+      "description": "A list of conflicts.",
+      "items": {
+        "$ref": "#/definitions/Conflict"
+      },
+      "type": "array"
+    }
+  },
+  "type": "object"
+}

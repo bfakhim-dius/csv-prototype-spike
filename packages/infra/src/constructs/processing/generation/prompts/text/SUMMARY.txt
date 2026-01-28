@@ -1,0 +1,7 @@
+{{commonInstructions}}
+1. The brief is related to the following matter.
+{{outline}}
+2. Create a paragraph summarising the document.
+3. Always refer to people using their full name (that is, first and last names) using normal sentence capitalisation (First Last).
+4. Return the summary section in <summary> tags.
+5. {{referencePrompt}}

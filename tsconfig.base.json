@@ -1,0 +1,59 @@
+{
+  "compilerOptions": {
+    "noErrorTruncation": true,
+    "composite": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "importHelpers": true,
+    "isolatedModules": true,
+    "lib": ["es2024"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "noEmitOnError": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2022",
+    "customConditions": ["development"],
+    "baseUrl": ".",
+    "rootDir": ".",
+    "allowUnreachableCode": true,
+    "paths": {
+      ":wwpse-anz-coronator/api-backend": [
+        "packages/api/backend/src/index.ts",
+        "dist/packages/api/backend/src/index.d.ts"
+      ],
+      ":wwpse-anz-coronator/api-schema": [
+        "packages/api/schema/src/index.ts",
+        "dist/packages/api/schema/src/index.d.ts"
+      ],
+      ":wwpse-anz-coronator/common-config": [
+        "packages/common/config/src/index.ts",
+        "dist/packages/common/config/src/index.d.ts"
+      ],
+      ":wwpse-anz-coronator/common-constructs": [
+        "packages/common/constructs/src/index.ts",
+        "dist/packages/common/constructs/src/index.d.ts"
+      ],
+      ":wwpse-anz-coronator/common-types": [
+        "packages/common/types/src/index.ts",
+        "dist/packages/common/types/src/index.d.ts"
+      ],
+      ":wwpse-anz-coronator/infra": [
+        "packages/infra/src/index.ts",
+        "dist/packages/infra/src/index.d.ts"
+      ],
+      ":wwpse-anz-coronator/ui": [
+        "packages/ui/src/index.ts",
+        "dist/packages/ui/src/index.d.ts"
+      ],
+      ":wwpse-anz-coronator/vpc-infra": [
+        "packages/vpc-infra/src/index.ts",
+        "dist/packages/vpc-infra/src/index.d.ts"
+      ]
+    }
+  }
+}

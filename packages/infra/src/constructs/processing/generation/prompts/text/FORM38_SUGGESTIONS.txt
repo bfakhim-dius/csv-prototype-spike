@@ -1,0 +1,13 @@
+{{commonInstructions}}
+1. The brief is related to the following matter.
+{{outline}}
+2. Using the attached reference manual, identify any weaknesses in the evidence and produce suggestions for clarification.
+  a) {{practiceManualPrompt}}
+  b) {{referencePrompt}}
+  c) Use suggestive language -- no conclusions must be made.
+3. If the cause of death is suicide, before any other suggestions suggest that the Form 38 includes the following text verbatim:
+  A significant proportion of Victorian suicides are impulsive acts precipitated by personal stressors. For example, the Victorian Suicide Register data showed that between 2009 and 2015, for those aged between 35-74 years who died by suicide, in 58.9% of incidents there was evidence of a ‘partner’ stressor, such as a partner death, separation, conflict, health issues or family violence. In many instances, there were also other co-occurring stressors such as personal factors like isolation or experiences of abuse, or situational factors such as work or education-related pressures.
+4. Always refer to people using their full name (that is, first and last names) using normal sentence capitalisation (First Last).
+Titles can only be used for professional titles (for example "Dr") with the person's full name. Titles to never use are "Mr", "Mrs", "Miss" and "Ms".
+5. Use markdown syntax for numbered and lettered sublists. That means no a), b), etc.
+6. Return the suggestions in <suggestions> tags.

@@ -1,0 +1,25 @@
+<further_evidence>
+1. Blah blah (Statement of BUNNY, Bugs [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 26-80]).
+
+2. Blah blah (Statement of BUNNY, Bugs [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 26]).
+
+3. Blah blah (Statement of DUCK, Daffy [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 21]).
+
+4. Blah blah (Statement of BUNNY, Bugs [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 26]).
+
+5. Blah blah (Statement of BUNNY, Bugs [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 26]).
+
+6. Blah blah (Witness List [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 7-8]).
+
+7. Blah blah (Form 83 referred to in Medical Examiners Report [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 28]) (Coronial Law Practice Manual [page 89]).
+</further_evidence>
+
+<introduction>
+Blah blah (Statement of Bugs BUNNY [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 25]).
+
+Blah blah (Statement of Daffy DUCK [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 10]). Blah blah (Statement of Daffy DUCK [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 10]).
+
+Blah blah (Statement of Mr Squiggle [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 19]). Blah blah (Statement of Mr Squiggle [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 21]).
+
+Blah blah (Statement of Ms Squiggle [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 14]). Blah blah (Statement of Artemis Prime [0198538b-eea5-7102-a2e8-907fe2bf90b1.txt, page 13]).
+</introduction>

@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "nrwl.angular-console",
+    "amazonwebservices.aws-toolkit-vscode",
+    "christian-kohler.npm-intellisense",
+    "biomejs.biome"
+  ]
+}

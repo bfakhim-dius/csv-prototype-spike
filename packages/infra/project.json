@@ -1,0 +1,83 @@
+{
+  "name": "@wwpse-anz-coronator/infra",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/infra/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "dependsOn": ["lint", "compile", "test", "synth"]
+    },
+    "compile": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/infra/tsc"],
+      "options": {
+        "command": "tsc --build tsconfig.lib.json",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "bootstrap": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/infra",
+        "command": "tsx src/bootstrap/bootstrap.ts"
+      }
+    },
+    "deploy-no-rollback": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/infra",
+        "command": "cdk deploy --require-approval=never --app ../../dist/packages/infra/cdk.out --no-rollback"
+      }
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/infra",
+        "command": "cdk deploy --require-approval=never --app ../../dist/packages/infra/cdk.out"
+      }
+    },
+    "diff": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/infra",
+        "command": "cdk diff --require-approval=never --app ../../dist/packages/infra/cdk.out"
+      }
+    },
+    "destroy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/infra",
+        "command": "cdk destroy --require-approval=never --app ../../dist/packages/infra/cdk.out"
+      }
+    },
+    "synth": {
+      "cache": true,
+      "executor": "nx:run-commands",
+      "inputs": ["default"],
+      "outputs": ["{workspaceRoot}/dist/packages/infra/cdk.out"],
+      "dependsOn": ["^build", "compile", { "target": "bundle", "projects": ["ui", "api-backend"] }],
+      "options": {
+        "cwd": "packages/infra",
+        "command": "cdk synth --quiet"
+      }
+    },
+    "test": {
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
+      "dependsOn": ["^build", "compile", { "target": "bundle", "projects": ["ui", "api-backend"] }],
+      "options": {
+        "reportsDirectory": "../../coverage/packages/infra"
+      }
+    },
+    "lint": {
+      "executor": "@gitopslovers/nx-biome:biome-lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["packages/infra/src/"],
+        "write": false,
+        "unsafe": false
+      }
+    }
+  }
+}

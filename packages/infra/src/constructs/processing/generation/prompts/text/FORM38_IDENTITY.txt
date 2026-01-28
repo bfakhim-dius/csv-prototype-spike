@@ -1,0 +1,14 @@
+{{commonInstructions}}
+1. The brief is related to the following matter.
+{{outline}}
+2. List the details relating to the identity of the deceased. Only use numbered paragraphs.
+  i. Example below:
+    1.	On [DATE OF ID], [name], born 15 October 1977, was *visually identified by their [relationship], XX/*identified via fingerprint identification / DNA comparison.
+    2.	Identity is not in dispute and requires no further investigation.
+  ii. Ensure that the information is about identification of the deceased, e.g., "The deceased XX was identified by YY at ZZ on WW". Do not use witness statements, only use evidence collected after death, preferably visual identification by police or family. Ensure that the person identifying the deceased is named.
+3. {{referencePrompt}}
+4. Do not add citations at the end, only inline.
+5. Do not assume the role of the coroner, simply report the facts from the material.
+6. Always refer to people using their full name (that is, first and last names) using normal sentence capitalisation (First Last).
+Titles can only be used for professional titles (for example "Dr") with the person's full name. Titles to never use are "Mr", "Mrs", "Miss" and "Ms".
+7. Return the details in <identity> tags.

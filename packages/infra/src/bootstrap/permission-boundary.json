@@ -1,0 +1,128 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowAllExceptIAMAndKMSWhenTaggedForStageOrNoTag",
+      "Effect": "Allow",
+      "NotAction": ["iam:*", "kms:*"],
+      "Resource": "*",
+      "Condition": {
+        "StringEqualsIfExists": {
+          "aws:ResourceTag/App": "{APP}",
+          "aws:ResourceTag/Stage": "{STAGE}"
+        }
+      }
+    },
+    {
+      "Sid": "AllowListAndReadForIAM",
+      "Effect": "Allow",
+      "Action": ["iam:List*", "iam:Get*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowIAMAndKMSResourcesWhereTagged",
+      "Effect": "Allow",
+      "Action": ["iam:*", "kms:*"],
+      "Resource": [
+        "arn:aws:iam::{ACCOUNT}:role/*",
+        "arn:aws:iam::{ACCOUNT}:policy/*",
+        "arn:aws:iam::{ACCOUNT}:instance-profile/*",
+        "arn:aws:kms:*:{ACCOUNT}:key/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/App": "{APP}",
+          "aws:ResourceTag/Stage": "{STAGE}"
+        }
+      }
+    },
+    {
+      "Sid": "AllowKMSAliasActionsInAccount",
+      "Effect": "Allow",
+      "Action": ["kms:*"],
+      "Resource": [
+        "arn:aws:kms:{REGION}:{ACCOUNT}:alias/{STAGE}-{REGION}-{APP}*",
+        "arn:aws:kms:{REGION}:{ACCOUNT}:alias/{STAGE}-{APP}-*"
+      ]
+    },
+    {
+      "Sid": "AllowListKMSAliases",
+      "Effect": "Allow",
+      "Action": ["kms:ListAliases"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowKMSKeyCreation",
+      "Effect": "Allow",
+      "Action": ["kms:CreateKey"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/App": "{APP}",
+          "aws:RequestTag/Stage": "{STAGE}"
+        }
+      }
+    },
+    {
+      "Sid": "AllowPassRoleForStageOnly",
+      "Effect": "Allow",
+      "Action": ["iam:PassRole"],
+      "Resource": ["arn:aws:iam::{ACCOUNT}:role/{STAGE}-{REGION}-*"]
+    },
+    {
+      "Sid": "AllowCreateServiceLinkedRoles",
+      "Effect": "Allow",
+      "Action": ["iam:CreateServiceLinkedRole"],
+      "Resource": ["arn:aws:iam::{ACCOUNT}:role/aws-service-role/*"]
+    },
+    {
+      "Sid": "AllowTaggingUntaggedStageServiceLinkedRoles",
+      "Effect": "Allow",
+      "Action": ["iam:TagRole"],
+      "Resource": ["arn:aws:iam::{ACCOUNT}:role/aws-service-role/*"],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Stage": "{STAGE}",
+          "aws:RequestTag/App": "{APP}"
+        },
+        "Null": {
+          "aws:ResourceTag/Stage": "true",
+          "aws:ResourceTag/App": "true"
+        }
+      }
+    },
+    {
+      "Sid": "DenyAccessIfRequiredPermBoundaryIsNotBeingApplied",
+      "Effect": "Deny",
+      "Action": [
+        "iam:CreateUser",
+        "iam:CreateRole",
+        "iam:PutRolePermissionsBoundary",
+        "iam:PutUserPermissionsBoundary"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "iam:PermissionsBoundary": "arn:aws:iam::{ACCOUNT}:policy/{APP}-{STAGE}-permission-boundary"
+        }
+      }
+    },
+    {
+      "Sid": "DenyPermBoundaryIAMPolicyAlteration",
+      "Effect": "Deny",
+      "Action": [
+        "iam:CreatePolicyVersion",
+        "iam:DeletePolicy",
+        "iam:DeletePolicyVersion",
+        "iam:SetDefaultPolicyVersion"
+      ],
+      "Resource": "arn:aws:iam::{ACCOUNT}:policy/{APP}-{STAGE}-permission-boundary"
+    },
+    {
+      "Sid": "DenyRemovePermissionBoundaries",
+      "Effect": "Deny",
+      "Action": ["iam:DeleteUserPermissionsBoundary", "iam:DeleteRolePermissionsBoundary"],
+      "Resource": "*"
+    }
+  ]
+}

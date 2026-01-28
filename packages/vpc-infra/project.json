@@ -1,0 +1,69 @@
+{
+  "name": "@wwpse-anz-coronator/vpc-infra",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/vpc-infra/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "dependsOn": ["lint", "compile", "test", "synth"]
+    },
+    "compile": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/vpc-infra/tsc"],
+      "options": {
+        "command": "tsc --build tsconfig.lib.json",
+        "cwd": "{projectRoot}"
+      }
+    },
+    "bootstrap": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["^build", "compile"],
+      "options": {
+        "cwd": "packages/vpc-infra",
+        "command": "cdk bootstrap"
+      }
+    },
+    "deploy-vpc": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/vpc-infra",
+        "command": "cdk deploy --require-approval=never --app ../../dist/packages/vpc-infra/cdk.out"
+      }
+    },
+    "destroy-vpc": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/vpc-infra",
+        "command": "cdk destroy --require-approval=never --app ../../dist/packages/vpc-infra/cdk.out"
+      }
+    },
+    "synth": {
+      "cache": true,
+      "executor": "nx:run-commands",
+      "inputs": ["default"],
+      "outputs": ["{workspaceRoot}/dist/packages/vpc-infra/cdk.out"],
+      "dependsOn": ["^build", "compile"],
+      "options": {
+        "cwd": "packages/vpc-infra",
+        "command": "cdk synth --quiet"
+      }
+    },
+    "test": {
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
+      "options": {
+        "reportsDirectory": "../../coverage/packages/vpc-infra"
+      }
+    },
+    "lint": {
+      "executor": "@gitopslovers/nx-biome:biome-lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["packages/vpc-infra/src/"],
+        "write": false,
+        "unsafe": false
+      }
+    }
+  }
+}

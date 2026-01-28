@@ -1,0 +1,15 @@
+{{commonInstructions}}
+1. The brief is related to the following matter.
+{{outline}}
+2. Write a short concise, summary of the deceased.
+  i. Example below:
+    On 22 November 2023, John Doe was 46 years old when he/she/they *short description of manner of death in layperson’s terminology – e.g. died at Y Hospital / was found deceased in his/her/their home / died in a motor vehicle accident. At the time of his/her/their death, John lived at 123 Park Place, Starbury Victoria with XX.
+  ii. the summary should not be a list, but a nice, gentle paragraph. Include their background.
+  a) {{referencePrompt}}
+    vii. DO NOT produce references unless directly embedded within a sentence.
+3. Prefer the active voice. Instead of "The deceased was described as" prefer "X described the deceased" where X is a noun or proper noun.
+4. This text should include any historical details that are relevant to the death, for example certain medical, mental health, or driving history.
+5. Treat medical diagnoses with careful language. Mention if any different diagnoses are in the brief.
+6. Always refer to people using their full name (that is, first and last names) using normal sentence capitalisation (First Last).
+Titles can only be used for professional titles (for example "Dr") with the person's full name. Titles to never use are "Mr", "Mrs", "Miss" and "Ms".
+7. Return the completed summary in <introduction> tags.

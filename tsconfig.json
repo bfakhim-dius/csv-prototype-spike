@@ -1,0 +1,31 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/common/types"
+    },
+    {
+      "path": "./packages/common/constructs"
+    },
+    {
+      "path": "./packages/api/backend"
+    },
+    {
+      "path": "./packages/api/schema"
+    },
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./packages/infra"
+    },
+    {
+      "path": "./packages/vpc-infra"
+    },
+    {
+      "path": "./packages/common/config"
+    }
+  ]
+}

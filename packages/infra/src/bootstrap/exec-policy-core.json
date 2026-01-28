@@ -1,0 +1,138 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ServiceWildcardsWithTagConditions",
+      "Effect": "Allow",
+      "Action": [
+        "acm:*",
+        "apigateway:*",
+        "cloudformation:*",
+        "cloudwatch:*",
+        "codebuild:*",
+        "codepipeline:*",
+        "cognito-idp:*",
+        "ec2:*",
+        "ecr:*",
+        "events:*",
+        "kms:*",
+        "iam:*",
+        "lambda:*",
+        "logs:*",
+        "route53:*",
+        "s3:*",
+        "sagemaker:*",
+        "ssm:*",
+        "states:*",
+        "wafv2:*",
+        "ec2:*",
+        "secretsmanager:*",
+        "bedrock:*",
+        "appconfig:*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/App": "{APP}",
+          "aws:ResourceTag/Stage": "{STAGE}"
+        }
+      }
+    },
+    {
+      "Sid": "ServiceWildcardsWithNamePrefixes",
+      "Effect": "Allow",
+      "Action": [
+        "iam:*",
+        "lambda:*",
+        "s3:*",
+        "codebuild:*",
+        "codepipeline:*",
+        "dynamodb:*",
+        "kms:*",
+        "sagemaker:*",
+        "logs:*"
+      ],
+      "Resource": [
+        "arn:aws:s3:::{STAGE}-{REGION}-*",
+        "arn:aws:s3:::{ACCOUNT}-{APP}-{STAGE}-{REGION}-*",
+        "arn:aws:iam::{ACCOUNT}:policy/{STAGE}-{REGION}-*",
+        "arn:aws:iam::{ACCOUNT}:role/{STAGE}-{REGION}-*",
+        "arn:aws:lambda:{REGION}:{ACCOUNT}:function:{STAGE}-{REGION}-{APP}-*",
+        "arn:aws:lambda:{REGION}:{ACCOUNT}:function:{STAGE}-{APP}-*",
+        "arn:aws:dynamodb:{REGION}:{ACCOUNT}:table/{STAGE}-{REGION}-{APP}-*",
+        "arn:aws:codebuild:{REGION}:{ACCOUNT}:project/{STAGE}-{REGION}-{APP}-*",
+        "arn:aws:codepipeline:{REGION}:{ACCOUNT}:{STAGE}-{REGION}-{APP}-*",
+        "arn:aws:kms:{REGION}:{ACCOUNT}:alias/{STAGE}-{REGION}-{APP}-*",
+        "arn:aws:kms:{REGION}:{ACCOUNT}:alias/{STAGE}-{APP}-*",
+        "arn:aws:sagemaker:{REGION}:{ACCOUNT}:pipeline/{STAGE}-{REGION}-{APP}-*",
+        "arn:aws:logs:{REGION}:{ACCOUNT}:log-group:/aws/vendedlogs/{STAGE}-{REGION}-{APP}-*",
+        "arn:aws:logs:{REGION}:{ACCOUNT}:log-group:/{STAGE}-{REGION}-{APP}-*",
+        "arn:aws:logs:{REGION}:{ACCOUNT}:log-group:{STAGE}-{REGION}-{APP}-*"
+      ]
+    },
+    {
+      "Sid": "AllowStagingBucketAccess",
+      "Effect": "Allow",
+      "Action": ["s3:Get*", "s3:List*"],
+      "Resource": [
+        "arn:aws:s3:::cdk-{APP}-{STAGE}-staging-{ACCOUNT}-{REGION}/*",
+        "arn:aws:s3:::cdk-{APP}-{STAGE}-staging-{ACCOUNT}-{REGION}"
+      ]
+    },
+    {
+      "Sid": "AllowAssetBucketAccess",
+      "Effect": "Allow",
+      "Action": ["s3:Get*", "s3:List*"],
+      "Resource": [
+        "arn:aws:s3:::cdk-{STAGE}-assets-{ACCOUNT}-{REGION}/*",
+        "arn:aws:s3:::cdk-{STAGE}-assets-{ACCOUNT}-{REGION}"
+      ]
+    },
+    {
+      "Sid": "AllowCreateServiceLinkedRoles",
+      "Effect": "Allow",
+      "Action": ["iam:CreateServiceLinkedRole"],
+      "Resource": ["arn:aws:iam::{ACCOUNT}:role/aws-service-role/*"]
+    },
+    {
+      "Sid": "SpecificActionsWithNoResourceOrTagSupport",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups",
+        "logs:DescribeResourcePolicies",
+        "logs:PutResourcePolicy",
+        "cognito-idp:*UserPoolClient",
+        "verifiedpermissions:*",
+        "wafv2:Get*",
+        "wafv2:Describe*",
+        "wafv2:List*",
+        "wafv2:CheckCapacity",
+        "kms:ListAliases",
+        "lambda:ListLayers",
+        "lambda:*LayerVersion*",
+        "route53:Get*",
+        "codepipeline:Get*",
+        "events:Describe*",
+        "states:Describe*",
+        "ec2:Describe*",
+        "ec2:CreateSecurityGroup",
+        "ec2:CreateVpcEndpoint",
+        "ec2:GetTransitGatewayRouteTableAssociations",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:DeleteSecurityGroup",
+        "ssm:Get*",
+        "lambda:*EventSourceMapping",
+        "acm:DescribeCertificate",
+        "secretsmanager:GetRandomPassword",
+        "apigateway:UpdateRestApiPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadParametersFromDefaultBootstrap",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameters",
+      "Resource": "arn:aws:ssm:{REGION}:{ACCOUNT}:parameter/cdk-bootstrap/{STAGE}/*"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Reference removal > should strip references out 1`] = `
+"<further_evidence>
+1. Blah blah.
+
+2. Blah blah.
+
+3. Blah blah.
+
+4. Blah blah.
+
+5. Blah blah.
+
+6. Blah blah.
+
+7. Blah blah.
+</further_evidence>
+
+<introduction>
+Blah blah.
+
+Blah blah. Blah blah.
+
+Blah blah. Blah blah.
+
+Blah blah. Blah blah.
+</introduction>
+"
+`;
