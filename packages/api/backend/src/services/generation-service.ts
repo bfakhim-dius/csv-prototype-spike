@@ -26,7 +26,7 @@ import {
   GenerationType,
   missingDocumentsForGeneration,
   missingGenerationsForGeneration,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { SFNClient, StartExecutionCommand } from '@aws-sdk/client-sfn';

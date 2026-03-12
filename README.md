@@ -17,7 +17,7 @@ npx nx test <project-name>
 For example, to run the API backend tests:
 
 ```sh
-npx nx test @wwpse-anz-coronator/api-backend
+npx nx test @ccov-smartbrief/api-backend
 ```
 
 To run all tests on all projects:
@@ -78,7 +78,7 @@ npx nx reset
 ### Clean a Specific Project
 
 ```sh
-npx nx clean @wwpse-anz-coronator/api-backend
+npx nx clean @ccov-smartbrief/api-backend
 ```
 
 ### Clean All Projects

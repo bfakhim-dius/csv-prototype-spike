@@ -1,30 +1,30 @@
-# @wwpse-anz-coronator/common-constructs
+# @ccov-smartbrief/common-constructs
 
 This library was generated with [@aws/nx-plugin](https://github.com/awslabs/nx-plugin-for-aws/).
 
 ## Building
 
-Run `npx nx build @wwpse-anz-coronator/common-constructs [--skip-nx-cache]` to build the application.
+Run `npx nx build @ccov-smartbrief/common-constructs [--skip-nx-cache]` to build the application.
 
 ## Running unit tests
 
-Run `npx nx test @wwpse-anz-coronator/common-constructs` to execute the unit tests via Vitest.
+Run `npx nx test @ccov-smartbrief/common-constructs` to execute the unit tests via Vitest.
 
 ### Updating snapshots
 
 To update snapshots, run the following command:
 
-`npx nx test @wwpse-anz-coronator/common-constructs --configuration=update-snapshot`
+`npx nx test @ccov-smartbrief/common-constructs --configuration=update-snapshot`
 
 ## Run lint
 
-Run `npx nx lint @wwpse-anz-coronator/common-constructs`
+Run `npx nx lint @ccov-smartbrief/common-constructs`
 
 ### Fixable issues
 
 You can also automatiaclly fix some lint errors by running the following command:
 
-`npx nx lint @wwpse-anz-coronator/common-constructs --configuration=fix`
+`npx nx lint @ccov-smartbrief/common-constructs --configuration=fix`
 
 ## Useful links
 

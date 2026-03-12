@@ -17,11 +17,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { defineConfig } from 'vite';
+import tsconfigPaths from 'vite-tsconfig-paths';
 
 export default defineConfig(() => ({
   root: __dirname,
   cacheDir: '../../../node_modules/.vite/packages/api/schema',
-  plugins: [],
+  plugins: [tsconfigPaths({ projects: ['../../tsconfig.base.json'] })],
   // Uncomment this if you are using workers.
   // worker: {
   //  plugins: [ nxViteTsPaths() ],

@@ -16,9 +16,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { loadConfig, loadManifest } from ':wwpse-anz-coronator/common-config';
-import { App, CfnGuardValidator, RuleSet } from ':wwpse-anz-coronator/common-constructs';
-import { APP_NAME } from ':wwpse-anz-coronator/common-types';
+import { loadConfig, loadManifest } from ':ccov-smartbrief/common-config';
+import { App, CfnGuardValidator, RuleSet } from ':ccov-smartbrief/common-constructs';
+import { APP_NAME } from ':ccov-smartbrief/common-types';
 import { Tags } from 'aws-cdk-lib';
 import { ApplicationStack } from './stacks/application-stack.js';
 

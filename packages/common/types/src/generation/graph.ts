@@ -25,7 +25,7 @@ export const buildGraph = <H extends Partial<typeof GenerationDependencies>, N e
 ): DirectedAcyclicGraph<N> => {
   const graph = new DirectedAcyclicGraph<N>((n: N) => n);
 
-  for (const [k, deps] of Object.entries(hierarchy)) {
+  for (const [k] of Object.entries(hierarchy)) {
     graph.insert(k as N);
   }
 

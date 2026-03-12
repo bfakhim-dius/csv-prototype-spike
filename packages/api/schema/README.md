@@ -4,27 +4,27 @@ This library was generated with [@aws/nx-plugin](https://github.com/awslabs/nx-p
 
 ## Building
 
-Run `npx nx build @wwpse-anz-coronator/api-schema [--skip-nx-cache]` to build the application.
+Run `npx nx build @ccov-smartbrief/api-schema [--skip-nx-cache]` to build the application.
 
 ## Running unit tests
 
-Run `npx nx test @wwpse-anz-coronator/api-schema` to execute the unit tests via Vitest.
+Run `npx nx test @ccov-smartbrief/api-schema` to execute the unit tests via Vitest.
 
 ### Updating snapshots
 
 To update snapshots, run the following command:
 
-`npx nx test @wwpse-anz-coronator/api-schema --configuration=update-snapshot`
+`npx nx test @ccov-smartbrief/api-schema --configuration=update-snapshot`
 
 ## Run lint
 
-Run `npx nx lint @wwpse-anz-coronator/api-schema`
+Run `npx nx lint @ccov-smartbrief/api-schema`
 
 ### Fixable issues
 
 You can also automatiaclly fix some lint errors by running the following command:
 
-`npx nx lint @wwpse-anz-coronator/api-schema --configuration=fix`
+`npx nx lint @ccov-smartbrief/api-schema --configuration=fix`
 
 ## Useful links
 

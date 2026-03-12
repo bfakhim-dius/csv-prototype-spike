@@ -20,13 +20,13 @@ import {
   CORONIAL_LAW_PRACTICE_MANUAL_KEY,
   CORONIAL_LAW_PRACTICE_MANUAL_NAME,
   CORONIAL_LAW_PRACTICE_MANUAL_OFFSET,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 
 // see in/out comments below for context on what these regexps need to be doing.
 // Coronial Law Practice Manual
 const manualMatch = /\(Coronial Law Practice Manual \[page (?<manualPage>\d+)(-\d+)*\]\)/;
 // docs (brief, soid, ...)
-const docMatch = /\((?<title>.*?) \[(?<doc>.*?), page (?<docPage>\d+)(-\d+)*\]\)/;
+const docMatch = /\((?<title>[^()[\]]*?) \[(?<doc>[^()[\]]*?), page (?<docPage>\d+)(-\d+)*\]\)/;
 
 // biome-ignore lint/style/useTemplate: clarity needed
 const re = new RegExp(manualMatch.source + '|' + docMatch.source, 'gi');

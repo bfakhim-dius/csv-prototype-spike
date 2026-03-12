@@ -22,8 +22,8 @@ import { ConflictResolutionService } from '../services/conflict-resolution-servi
 
 const conflictResolutionInputSchema = z.object({
   id: z.number(),
-  matterId: z.string().uuid(),
-  documents: z.array(z.string().uuid()),
+  matterId: z.uuid(),
+  documents: z.array(z.uuid()),
   ignored: z.boolean(),
   conflict: z.string(),
   preferredVariant: z
@@ -37,10 +37,10 @@ const conflictResolutionInputSchema = z.object({
 
 const conflictResolutionOutputSchema = z.object({
   id: z.number(),
-  matterId: z.string().uuid(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  documents: z.array(z.string().uuid()),
+  matterId: z.uuid(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+  documents: z.array(z.uuid()),
   ignored: z.boolean(),
   conflict: z.string(),
   preferredVariant: z
@@ -60,7 +60,7 @@ export const conflictResolutions = t.router({
 
   // Get a conflictResolution by ID & number
   maybeGet: serviceProcedure
-    .input(z.object({ id: z.number(), matterId: z.string().uuid() }))
+    .input(z.object({ id: z.number(), matterId: z.uuid() }))
     .output(conflictResolutionOutputSchema.optional())
     .query(async ({ input }) => ConflictResolutionService.getConflictResolution(input)),
 
@@ -72,19 +72,19 @@ export const conflictResolutions = t.router({
 
   // Delete a conflictResolution
   delete: serviceProcedure
-    .input(z.object({ id: z.number(), matterId: z.string().uuid() }))
+    .input(z.object({ id: z.number(), matterId: z.uuid() }))
     .output(conflictResolutionOutputSchema)
     .mutation(async ({ input }) => ConflictResolutionService.deleteConflictResolution(input)),
 
   // List conflictResolutions for a matter
   list: serviceProcedure
-    .input(z.object({ matterId: z.string().uuid(), limit: z.number().optional() }))
+    .input(z.object({ matterId: z.uuid(), limit: z.number().optional() }))
     .output(z.array(conflictResolutionOutputSchema))
     .query(async ({ input }) =>
       ConflictResolutionService.listConflictResolutionsForMatter(input.matterId, input.limit),
     ),
 
   commence: serviceProcedure
-    .input(z.object({ matterId: z.string().uuid() }))
+    .input(z.object({ matterId: z.uuid() }))
     .mutation(async ({ input }) => ConflictResolutionService.injectConflictResolutions(input)),
 });

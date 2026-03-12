@@ -1,5 +1,5 @@
 {
-  "name": "@wwpse-anz-coronator/common-config",
+  "name": "@ccov-smartbrief/common-config",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/common/config/src",
   "projectType": "library",
@@ -17,19 +17,17 @@
       }
     },
     "test": {
-      "executor": "@nx/vite:test",
+      "executor": "@nx/vitest:test",
       "outputs": ["{options.reportsDirectory}"],
       "options": {
         "reportsDirectory": "../../../coverage/packages/common/config"
       }
     },
     "lint": {
-      "executor": "@gitopslovers/nx-biome:biome-lint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": ["packages/common/config/"],
-        "write": false,
-        "unsafe": false
+        "command": "biome check .",
+        "cwd": "{projectRoot}"
       }
     }
   }

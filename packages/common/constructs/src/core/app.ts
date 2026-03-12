@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { type AppProps, Aspects, type IAspect, Stack, App as _App } from 'aws-cdk-lib';
+import { App as _App, type AppProps, Aspects, type IAspect, Stack } from 'aws-cdk-lib';
 import type { IConstruct } from 'constructs';
 
 export class App extends _App {

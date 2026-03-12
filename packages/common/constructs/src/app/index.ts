@@ -16,5 +16,5 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-export * from './static-websites/index.js';
 export * from './http-apis/index.js';
+export * from './static-websites/index.js';

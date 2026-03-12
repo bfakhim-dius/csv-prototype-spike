@@ -4,37 +4,37 @@ This library was generated with [@aws/nx-plugin](https://github.com/awslabs/nx-p
 
 ## Building
 
-Run `npx nx build @wwpse-anz-coronator/ui [--skip-nx-cache]` to build the application.
+Run `npx nx build @ccov-smartbrief/ui [--skip-nx-cache]` to build the application.
 
 ## Run dev server
 
-Run `npx nx serve @wwpse-anz-coronator/ui`
+Run `npx nx serve @ccov-smartbrief/ui`
 
 ## Running unit tests
 
-Run `npx nx test @wwpse-anz-coronator/ui` to execute the unit tests via Vitest.
+Run `npx nx test @ccov-smartbrief/ui` to execute the unit tests via Vitest.
 
 ### Updating snapshots
 
 To update snapshots, run the following command:
 
-`npx nx test @wwpse-anz-coronator/ui --configuration=update-snapshot`
+`npx nx test @ccov-smartbrief/ui --configuration=update-snapshot`
 
 ## Run lint
 
-Run `npx nx lint @wwpse-anz-coronator/ui`
+Run `npx nx lint @ccov-smartbrief/ui`
 
 ### Fixable issues
 
 You can also automatically fix some lint errors by running the following command:
 
-`npx nx lint @wwpse-anz-coronator/ui --configuration=fix`
+`npx nx lint @ccov-smartbrief/ui --configuration=fix`
 
 ### Runtime config
 
 In order to integrate with cognito or trpc backends, you need to have a `runtime-config.json` file in your `/public` website directory. You can fetch this is follows:
 
-`npx nx run @wwpse-anz-coronator/ui:load:runtime-config`
+`npx nx run @ccov-smartbrief/ui:load:runtime-config`
 
 > [!IMPORTANT]
 > Ensure you have AWS CLI and curl installed

@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { IRuntimeUiConfig } from ':wwpse-anz-coronator/common-types';
+import type { IRuntimeUiConfig } from ':ccov-smartbrief/common-types';
 import { useContext } from 'react';
 import { RuntimeConfigContext } from '../components/RuntimeConfig';
 

@@ -1,5 +1,5 @@
 {
-  "name": "@wwpse-anz-coronator/common-types",
+  "name": "@ccov-smartbrief/common-types",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/common/types/src",
   "projectType": "library",
@@ -17,19 +17,17 @@
       }
     },
     "test": {
-      "executor": "@nx/vite:test",
+      "executor": "@nx/vitest:test",
       "outputs": ["{options.reportsDirectory}"],
       "options": {
         "reportsDirectory": "../../../coverage/packages/common/types"
       }
     },
     "lint": {
-      "executor": "@gitopslovers/nx-biome:biome-lint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": ["packages/common/types/"],
-        "write": false,
-        "unsafe": false
+        "command": "biome check .",
+        "cwd": "{projectRoot}"
       }
     },
     "vis": {

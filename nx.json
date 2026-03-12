@@ -49,7 +49,7 @@
     }
   ],
   "targetDefaults": {
-    "@nx/vite:test": {
+    "@nx/vitest:test": {
       "cache": true,
       "inputs": ["default", "^production"],
       "configurations": {
@@ -64,11 +64,6 @@
     },
     "lint": {
       "cache": true,
-      "configurations": {
-        "fix": {
-          "fix": true
-        }
-      },
       "inputs": ["default", "{workspaceRoot}/biome.json", "{projectRoot}/biome.json"]
     },
     "compile": {

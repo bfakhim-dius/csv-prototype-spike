@@ -16,31 +16,29 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { renderAsync } from 'docx-preview';
 import React from 'react';
-import {renderAsync} from 'docx-preview';
 
 export interface DocxPreviewProps {
-    documentUri?: string;
+  documentUri?: string;
 }
 
-export const DocxPreview = ({documentUri}: DocxPreviewProps) => {
-    const [docData, setDocData] = React.useState<ArrayBuffer | undefined>(undefined);
-    const element = document.getElementById("docx-preview")
+export const DocxPreview = ({ documentUri }: DocxPreviewProps) => {
+  const [docData, setDocData] = React.useState<ArrayBuffer | undefined>(undefined);
+  const element = document.getElementById('docx-preview');
 
-    React.useEffect(() => {
-        if (documentUri) {            
-            fetch(documentUri)
-                .then((res) => res.arrayBuffer())
-                .then((data) => setDocData(data))
-                .catch((e) => console.error(`Failed to get the doc with error: ${e}`))
-        }
-    }, [documentUri, setDocData])
-
-    if (element && docData) {
-        renderAsync(docData, element);
+  React.useEffect(() => {
+    if (documentUri) {
+      fetch(documentUri)
+        .then((res) => res.arrayBuffer())
+        .then((data) => setDocData(data))
+        .catch((e) => console.error(`Failed to get the doc with error: ${e}`));
     }
+  }, [documentUri, setDocData]);
 
-    return (
-        <div id="docx-preview" style={{maxHeight: '500px', overflowY: 'scroll', width: '100%'}} />
-    )
-}
+  if (element && docData) {
+    renderAsync(docData, element);
+  }
+
+  return <div id="docx-preview" style={{ maxHeight: '500px', overflowY: 'scroll', width: '100%' }} />;
+};

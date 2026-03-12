@@ -16,17 +16,17 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { GenerationPartialStatus } from ':wwpse-anz-coronator/common-types';
+import { GenerationPartialStatus } from ':ccov-smartbrief/common-types';
 import { z } from 'zod';
 import { serviceProcedure, t } from '../init.js';
 import { GenerationPartialService } from '../services/generation-partial-service.js';
 
 const generationPartialOutputSchema = z.object({
-  id: z.string().uuid(),
-  generationId: z.string().uuid(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  status: z.nativeEnum(GenerationPartialStatus),
+  id: z.uuid(),
+  generationId: z.uuid(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+  status: z.enum(GenerationPartialStatus),
   text: z.string(),
 });
 
@@ -34,8 +34,8 @@ export const generationPartials = t.router({
   create: serviceProcedure
     .input(
       z.object({
-        generationId: z.string().uuid(),
-        status: z.nativeEnum(GenerationPartialStatus),
+        generationId: z.uuid(),
+        status: z.enum(GenerationPartialStatus),
         text: z.string(),
       }),
     )
@@ -45,8 +45,8 @@ export const generationPartials = t.router({
   get: serviceProcedure
     .input(
       z.object({
-        generationId: z.string().uuid(),
-        id: z.string().uuid(),
+        generationId: z.uuid(),
+        id: z.uuid(),
       }),
     )
     .output(generationPartialOutputSchema)
@@ -55,8 +55,8 @@ export const generationPartials = t.router({
   delete: serviceProcedure
     .input(
       z.object({
-        generationId: z.string().uuid(),
-        id: z.string().uuid(),
+        generationId: z.uuid(),
+        id: z.uuid(),
       }),
     )
     .output(generationPartialOutputSchema)
@@ -65,8 +65,8 @@ export const generationPartials = t.router({
   list: serviceProcedure
     .input(
       z.object({
-        generationId: z.string().uuid(),
-        cursor: z.string().uuid(), // for paging through results
+        generationId: z.uuid(),
+        cursor: z.uuid(), // for paging through results
         limit: z.number().optional(),
       }),
     )

@@ -16,6 +16,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-export { Loading } from './Loading';
-export { AIGeneratedIndicator } from './AIGeneratedIndicator';
 export { AIContentWrapper } from './AIContentWrapper';
+export { AIGeneratedIndicator } from './AIGeneratedIndicator';
+export { Loading } from './Loading';

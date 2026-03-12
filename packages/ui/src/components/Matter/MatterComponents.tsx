@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { GenerationType } from ':wwpse-anz-coronator/common-types';
+import { GenerationType } from ':ccov-smartbrief/common-types';
 import { ExpandableSection, SpaceBetween } from '@cloudscape-design/components';
 import { useNavigate } from '@tanstack/react-router';
 import { GenerationComponent } from '../Generation/GenerationComponent';

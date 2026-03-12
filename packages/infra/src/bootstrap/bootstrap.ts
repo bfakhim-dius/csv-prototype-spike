@@ -16,11 +16,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { loadConfig } from ':ccov-smartbrief/common-config';
+import { APP_NAME } from ':ccov-smartbrief/common-types';
 import { execSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadConfig } from ':wwpse-anz-coronator/common-config';
-import { APP_NAME } from ':wwpse-anz-coronator/common-types';
 import { DescribeVpcEndpointsCommand, EC2Client } from '@aws-sdk/client-ec2';
 import { GetCallerIdentityCommand, STSClient } from '@aws-sdk/client-sts';
 import { createOrUpdatePolicy } from './util/createOrUpdateIamPolicy.js';

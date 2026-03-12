@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-export const PRESENTATION_APP_NAME: string = 'Test';
+export const PRESENTATION_APP_NAME: string = 'SmartBrief';
 export const APP_NAME: string = PRESENTATION_APP_NAME.toLowerCase();
 
 export interface ICognitoProps {

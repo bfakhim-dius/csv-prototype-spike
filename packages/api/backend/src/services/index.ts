@@ -16,9 +16,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-export * from './document-service.js';
-export * from './matter-service.js';
-export * from './generation-service.js';
-export * from './generation-partial-service.js';
-export * from './conflict-resolution-service.js';
 export * from './clients/ddb-client.js';
+export * from './conflict-resolution-service.js';
+export * from './document-service.js';
+export * from './generation-partial-service.js';
+export * from './generation-service.js';
+export * from './matter-service.js';

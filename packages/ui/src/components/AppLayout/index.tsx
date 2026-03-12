@@ -16,18 +16,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import * as React from 'react';
-import { createContext, useCallback, useEffect, useState } from 'react';
-import { useAuth } from 'react-oidc-context';
-import Config from '../../config';
-import {
-  genAIDisclaimerContent,
-  getAIDisclaimerHeader,
-  versionDisclaimerContent,
-  versionDisclaimerHeader,
-} from '../../constants/DisclaimerConstants';
-import { NavItems } from './navitems';
-
 import {
   Box,
   BreadcrumbGroup,
@@ -38,11 +26,21 @@ import {
   TopNavigation,
 } from '@cloudscape-design/components';
 import CloudscapeAppLayout, { type AppLayoutProps } from '@cloudscape-design/components/app-layout';
-import { matchByPath, useLocation, useNavigate } from '@tanstack/react-router';
-import { Outlet } from '@tanstack/react-router';
+import { Outlet, type RegisteredRouter, useLocation, useNavigate, useRouter } from '@tanstack/react-router';
+import * as React from 'react';
+import { createContext, useCallback, useEffect, useState } from 'react';
+import { useAuth } from 'react-oidc-context';
+import Config from '../../config';
+import {
+  genAIDisclaimerContent,
+  getAIDisclaimerHeader,
+  versionDisclaimerContent,
+  versionDisclaimerHeader,
+} from '../../constants/DisclaimerConstants';
 import { useRuntimeConfig } from '../../hooks/useRuntimeConfig';
+import { NavItems } from './navitems';
 
-const getBreadcrumbs = (pathName: string, search: string, defaultBreadcrumb: string, availableRoutes?: string[]) => {
+const getBreadcrumbs = (pathName: string, search: string, router: RegisteredRouter, defaultBreadcrumb: string) => {
   const baseUrl = import.meta.env.BASE_URL.replaceAll('/', '');
   const segments = [defaultBreadcrumb, ...pathName.split('/').filter((segment) => !['', baseUrl].includes(segment))];
 
@@ -55,7 +53,7 @@ const getBreadcrumbs = (pathName: string, search: string, defaultBreadcrumb: str
             .join('/')
             .replace('//', '/')}`;
 
-    const matched = !availableRoutes || availableRoutes.find((r) => matchByPath(r, href, {}));
+    const matched = href in router.routesByPath;
 
     return {
       href: matched ? `${href}${search}` : '#',
@@ -86,6 +84,7 @@ export const AppLayoutContext = createContext({
  */
 const AppLayout: React.FC = () => {
   const { user, removeUser, signoutRedirect, clearStaleState } = useAuth();
+  const router = useRouter();
   const navigate = useNavigate();
   const appLayout = React.useRef<AppLayoutProps.Ref>(null);
   const [activeBreadcrumbs, setActiveBreadcrumbs] = useState<BreadcrumbGroupProps.Item[]>([{ text: '/', href: '/' }]);
@@ -107,10 +106,11 @@ const AppLayout: React.FC = () => {
       pathname,
       // biome-ignore lint/style/useTemplate: <explanation>
       Object.entries(search).reduce((p, [k, v]) => p + `${k}=${v}`, ''),
-      '/',
+      router,
+      'Home',
     );
     setActiveBreadcrumbs(breadcrumbs);
-  }, [pathname, search]);
+  }, [pathname, search, router]);
 
   const onNavigate = useCallback(
     (

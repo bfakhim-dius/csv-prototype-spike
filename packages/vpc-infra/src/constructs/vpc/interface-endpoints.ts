@@ -17,9 +17,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import {
-  type IVpc,
   InterfaceVpcEndpoint,
   InterfaceVpcEndpointAwsService,
+  type IVpc,
   Peer,
   Port,
   SecurityGroup,

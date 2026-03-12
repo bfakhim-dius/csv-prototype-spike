@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { GenerationPartial, GenerationPartialItem } from ':wwpse-anz-coronator/common-types';
+import type { GenerationPartial, GenerationPartialItem } from ':ccov-smartbrief/common-types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { v7 as uuidv7 } from 'uuid';

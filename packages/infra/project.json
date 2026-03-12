@@ -1,5 +1,5 @@
 {
-  "name": "@wwpse-anz-coronator/infra",
+  "name": "@ccov-smartbrief/infra",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/infra/src",
   "projectType": "application",
@@ -63,7 +63,7 @@
       }
     },
     "test": {
-      "executor": "@nx/vite:test",
+      "executor": "@nx/vitest:test",
       "outputs": ["{options.reportsDirectory}"],
       "dependsOn": ["^build", "compile", { "target": "bundle", "projects": ["ui", "api-backend"] }],
       "options": {
@@ -71,12 +71,10 @@
       }
     },
     "lint": {
-      "executor": "@gitopslovers/nx-biome:biome-lint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": ["packages/infra/src/"],
-        "write": false,
-        "unsafe": false
+        "command": "biome check src/",
+        "cwd": "{projectRoot}"
       }
     }
   }

@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Matter } from ':wwpse-anz-coronator/common-types';
+import type { Matter } from ':ccov-smartbrief/common-types';
 import { Box, Header, Link, Pagination, SpaceBetween, Table, TextFilter } from '@cloudscape-design/components';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';

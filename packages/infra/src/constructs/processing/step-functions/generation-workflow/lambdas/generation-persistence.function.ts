@@ -16,8 +16,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { localClient } from ':wwpse-anz-coronator/api-backend';
-import type { Generation, GenerationStatus } from ':wwpse-anz-coronator/common-types';
+import { localClient } from ':ccov-smartbrief/api-backend';
+import type { Generation, GenerationStatus } from ':ccov-smartbrief/common-types';
 import type { LambdaInterface } from '@aws-lambda-powertools/commons/types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Tracer } from '@aws-lambda-powertools/tracer';

@@ -16,12 +16,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-export * from './cfn-guard.js';
-export * from './user-identity.js';
-export * from './static-website.js';
-export * from './rest-api.js';
 export * from './app.js';
+export * from './cfn-guard.js';
+export * from './rest-api.js';
 export * from './runtime-config.js';
-export * from './secure-key.js';
 export * from './secure-bucket.js';
+export * from './secure-key.js';
+export * from './static-website.js';
+export * from './user-identity.js';
 export * from './verified-access.js';

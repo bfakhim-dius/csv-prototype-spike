@@ -16,8 +16,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { DocumentStatus } from ':wwpse-anz-coronator/common-types';
-import { Spinner, SpaceBetween } from '@cloudscape-design/components';
+import { DocumentStatus } from ':ccov-smartbrief/common-types';
+import { SpaceBetween, Spinner } from '@cloudscape-design/components';
 import React from 'react';
 
 interface ProcessingIndicatorProps {

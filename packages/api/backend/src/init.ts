@@ -18,12 +18,12 @@
 
 import { initTRPC } from '@trpc/server';
 import {
-  type IMiddlewareContext,
   createAppConfigPlugin,
   createErrorPlugin,
   createLoggerPlugin,
   createMetricsPlugin,
   createTracerPlugin,
+  type IMiddlewareContext,
 } from './middleware/index.js';
 
 export type Context = IMiddlewareContext;

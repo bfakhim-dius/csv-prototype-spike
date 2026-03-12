@@ -16,10 +16,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { IRuntimeUiConfig } from ':wwpse-anz-coronator/common-types';
+import type { IRuntimeUiConfig } from ':ccov-smartbrief/common-types';
 import { Alert, Spinner } from '@cloudscape-design/components';
 import type React from 'react';
-import { type PropsWithChildren, createContext, useEffect, useState } from 'react';
+import { createContext, type PropsWithChildren, useEffect, useState } from 'react';
 
 /**
  * Context for storing the runtimeConfig.

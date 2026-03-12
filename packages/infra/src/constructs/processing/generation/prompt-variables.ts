@@ -16,8 +16,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Matter } from ':wwpse-anz-coronator/common-types';
-import { CORONIAL_LAW_PRACTICE_MANUAL_NAME, PAGE_MARKER } from ':wwpse-anz-coronator/common-types';
+import type { Matter } from ':ccov-smartbrief/common-types';
+import { CORONIAL_LAW_PRACTICE_MANUAL_NAME, PAGE_MARKER } from ':ccov-smartbrief/common-types';
 
 // TODO: indent-aware string interpolation will make us happier.
 export const referencePrompt: string = `After each detail, cite exactly where in which document you found it. E.g. "(Statement John WITNESS [1_coronialBriefPaginated-dot-txt, page 5])".

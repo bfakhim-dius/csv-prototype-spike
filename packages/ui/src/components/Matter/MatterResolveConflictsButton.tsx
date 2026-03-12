@@ -16,10 +16,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { GenerationStatus, GenerationType } from ':wwpse-anz-coronator/common-types';
+import { GenerationStatus, GenerationType } from ':ccov-smartbrief/common-types';
 import { Button } from '@cloudscape-design/components';
 import { useQuery } from '@tanstack/react-query';
-import { type ReactNode, useNavigate } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
 import { useApi } from '../../hooks/useApi';
 
 interface MatterResolveConflictsProps {

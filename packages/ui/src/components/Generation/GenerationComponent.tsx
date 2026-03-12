@@ -17,14 +17,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import {
+  buildGraph,
   CursorStart,
   type Generation,
   GenerationDependencies,
   GenerationPartialStatus,
   GenerationStatus,
   type GenerationType,
-  buildGraph,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 import {
   Box,
   Button,
@@ -44,8 +44,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useApi } from '../../hooks/useApi';
 import { useRuntimeConfig } from '../../hooks/useRuntimeConfig';
-import { formatDate } from '../../utils/Utils';
 import { componentTransformers } from '../../utils/transforms';
+import { formatDate } from '../../utils/Utils';
 import { AIContentWrapper } from '../GenAI';
 import { Loading } from '../GenAI/Loading';
 import { addCitations, removeCitations } from './Citations';

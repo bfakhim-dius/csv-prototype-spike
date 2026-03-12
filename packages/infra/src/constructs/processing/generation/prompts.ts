@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { RuntimeConfig } from ':wwpse-anz-coronator/common-constructs';
+import { RuntimeConfig } from ':ccov-smartbrief/common-constructs';
 import {
   ChatGenerationType,
   ConflictsToolSchema,
@@ -26,10 +26,9 @@ import {
   RuntimeBackendConfigKey,
   TableOfContentsToolSchema,
   TextGenerationType,
-} from ':wwpse-anz-coronator/common-types';
-import type { bedrock } from '@cdklabs/generative-ai-cdk-constructs';
-import { type RemovalPolicy, Stack } from 'aws-cdk-lib';
-import { FoundationModelIdentifier } from 'aws-cdk-lib/aws-bedrock';
+} from ':ccov-smartbrief/common-types';
+import * as bedrock from '@aws-cdk/aws-bedrock-alpha';
+import type { RemovalPolicy } from 'aws-cdk-lib';
 import { PolicyStatement } from 'aws-cdk-lib/aws-iam';
 import { Construct } from 'constructs';
 import type { ConverseLambda } from '../step-functions/generation-workflow/lambdas/converse.lambda.js';
@@ -44,7 +43,18 @@ interface PromptsProps {
   invocationLambda: ConverseLambda;
 }
 
-const defaultModel = FoundationModelIdentifier.ANTHROPIC_CLAUDE_3_5_SONNET_20241022_V2_0;
+const defaultModel = bedrock.CrossRegionInferenceProfile.fromConfig({
+  geoRegion: bedrock.CrossRegionInferenceProfileRegion.AU,
+  model: bedrock.BedrockFoundationModel.ANTHROPIC_CLAUDE_SONNET_4_6,
+  // Note: You may need to define the model manually if it is a recent release and CDK library not updated
+  // Find Model ID at https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html
+  // Example
+  // new bedrock.BedrockFoundationModel('anthropic.claude-sonnet-4-6', {
+  //   supportsAgents: true,
+  //   supportsCrossRegion: true,
+  //   optimizedForAgents: true,
+  // }),
+});
 
 export class Prompts extends Construct {
   constructor(scope: Construct, id: string, props: PromptsProps) {
@@ -78,8 +88,9 @@ export class Prompts extends Construct {
           jsonSchema: MatterCreateToolSchema,
         }),
       ].map((p) => [p.node.id, p]),
-    ) as Record<ChatGenerationType, bedrock.Prompt>; // this breaks the type safety :()
+    ) as Record<ChatGenerationType, bedrock.Prompt>;
 
+    // Grant permissions for prompts
     for (const p of [...Object.values(chatPrompts), ...Object.values(textPrompts)]) {
       props.invocationLambda.addToRolePolicy(
         new PolicyStatement({
@@ -89,12 +100,8 @@ export class Prompts extends Construct {
       );
     }
 
-    props.invocationLambda.addToRolePolicy(
-      new PolicyStatement({
-        actions: ['bedrock:InvokeModel', 'bedrock:InvokeModelWithResponseStream'],
-        resources: [`arn:aws:bedrock:${Stack.of(scope).region}::foundation-model/${defaultModel.modelId}`],
-      }),
-    );
+    // Grant invoke permissions for using model
+    defaultModel.grantInvoke(props.invocationLambda);
 
     // n.b. ComputedGenerationType is not here because they do not go through an invocation.
     // TODO: perhaps rethink the categories and simplify.

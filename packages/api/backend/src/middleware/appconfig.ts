@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { IRuntimeBackendConfig } from ':wwpse-anz-coronator/common-types';
+import type { IRuntimeBackendConfig } from ':ccov-smartbrief/common-types';
 import { initTRPC } from '@trpc/server';
 import { loadAppConfig } from '../load-app-config.js';
 

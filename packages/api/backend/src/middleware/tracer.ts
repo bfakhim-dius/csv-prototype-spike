@@ -16,8 +16,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { APP_NAME } from ':ccov-smartbrief/common-types';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { APP_NAME } from ':wwpse-anz-coronator/common-types';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { initTRPC } from '@trpc/server';
 import type { Subsegment } from 'aws-xray-sdk-core';

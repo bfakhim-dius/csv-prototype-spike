@@ -16,11 +16,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { GenerationStatus, GenerationType, MatterStatus, conflictsResolved } from ':wwpse-anz-coronator/common-types';
+import { conflictsResolved, GenerationStatus, GenerationType, MatterStatus } from ':ccov-smartbrief/common-types';
 import { Button } from '@cloudscape-design/components';
 import { useQuery } from '@tanstack/react-query';
-import { type ReactNode, useNavigate } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { useNavigate } from '@tanstack/react-router';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useApi } from '../../hooks/useApi';
 
 interface MatterDraftForm38Props {

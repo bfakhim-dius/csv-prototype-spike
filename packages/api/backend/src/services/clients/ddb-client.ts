@@ -16,16 +16,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { DynamoDBItem } from ':wwpse-anz-coronator/common-types';
+import type { DynamoDBItem } from ':ccov-smartbrief/common-types';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import {
+  paginateQuery as _paginateQuery,
   DynamoDBDocumentClient,
   type DynamoDBDocumentPaginationConfiguration,
   type Paginator,
   type QueryCommandInput,
   type QueryCommandOutput,
-  paginateQuery as _paginateQuery,
 } from '@aws-sdk/lib-dynamodb';
 import { TypeSafeDeleteDocumentCommand } from 'typesafe-dynamodb/lib/delete-document-command.js';
 import type { TypeSafeDocumentClientV3 } from 'typesafe-dynamodb/lib/document-client-v3.js';

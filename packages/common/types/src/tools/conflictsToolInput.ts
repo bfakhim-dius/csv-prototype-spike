@@ -19,37 +19,37 @@
 // The JSON schema can be generated from this file with the command line:
 // npx typescript-json-schema packages/common/types/src/tools/conflictsToolInput.ts Conflicts | npx biome format --stdin-file-path=file.json > packages/common/types/src/tools/conflictsToolInput.json
 export interface Variant {
-    /**
-     * The original text for this variant. This text is verbatim from the input.
-     */
-    originalText: string;
+  /**
+   * The original text for this variant. This text is verbatim from the input.
+   */
+  originalText: string;
 
-    /**
-     * The identify of the author of the original text.
-     */
-    source: string;
+  /**
+   * The identify of the author of the original text.
+   */
+  source: string;
 
-    /**
-     * The page IDs that contain the original text. Pay close attention to the page tags as these ids MUST EXACTLY match where the originalText is derived.
-     */
-    pages: string[];
+  /**
+   * The page IDs that contain the original text. Pay close attention to the page tags as these ids MUST EXACTLY match where the originalText is derived.
+   */
+  pages: string[];
 }
 
 export interface Conflict {
-    /**
-     * A summary of the conflict. A conflict is when the document contains multiple versions of events or facts. The user should be able to understand the difference between variants from this summary.
-     */
-    summary: string;
+  /**
+   * A summary of the conflict. A conflict is when the document contains multiple versions of events or facts. The user should be able to understand the difference between variants from this summary.
+   */
+  summary: string;
 
-    /**
-     * A list of variants that are conflicting. A variant is one version of events or facts. Include all variants, even if duplicate.
-     */
-    variants: Variant[];
+  /**
+   * A list of variants that are conflicting. A variant is one version of events or facts. Include all variants, even if duplicate.
+   */
+  variants: Variant[];
 }
 
 export interface Conflicts {
-    /**
-     * A list of conflicts.
-     */
-    conflicts: Conflict[];
+  /**
+   * A list of conflicts.
+   */
+  conflicts: Conflict[];
 }

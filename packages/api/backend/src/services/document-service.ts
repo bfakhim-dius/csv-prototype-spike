@@ -21,18 +21,18 @@ import {
   type DocumentItem,
   DocumentStatus,
   DocumentType,
+  documentPath,
   GenerationDependencies,
   GenerationStatus,
   GenerationType,
   InternalDocuments,
-  PreprocessedDocuments,
-  type TableOfContents,
-  documentPath,
   missingDocumentsForGeneration,
   missingGenerationsForGeneration,
+  PreprocessedDocuments,
   processedPath,
   suppressSummary,
-} from ':wwpse-anz-coronator/common-types';
+  type TableOfContents,
+} from ':ccov-smartbrief/common-types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { CopyObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';

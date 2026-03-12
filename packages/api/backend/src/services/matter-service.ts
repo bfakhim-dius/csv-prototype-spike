@@ -26,7 +26,7 @@ import {
   type MatterOutline,
   MatterStatus,
   type Variant,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { v7 as uuidv7 } from 'uuid';
@@ -34,6 +34,7 @@ import { loadAppConfig } from '../load-app-config.js';
 import { Factory, paginateQuery } from './clients/ddb-client.js';
 
 const config = await loadAppConfig();
+
 import { ConflictResolutionService } from './conflict-resolution-service.js';
 import { DocumentService } from './document-service.js';
 import { GenerationService } from './generation-service.js';
@@ -176,7 +177,7 @@ export class MatterService {
 
   @tracer.captureMethod()
   static async deleteMatter(id: string): Promise<Matter> {
-    const matter = MatterService.getMatter(id);
+    const matter = await MatterService.getMatter(id);
     await client.send(
       new DeleteCommand({
         TableName: config.dataTable,

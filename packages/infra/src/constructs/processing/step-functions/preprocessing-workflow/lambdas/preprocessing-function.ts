@@ -16,20 +16,20 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { loadAppConfig, localClient } from ':wwpse-anz-coronator/api-backend';
+import { loadAppConfig, localClient } from ':ccov-smartbrief/api-backend';
 import {
   type Document,
   type DocumentType,
-  PAGE_MARKER,
   documentPath,
+  PAGE_MARKER,
   processedPath,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 import type { LambdaInterface } from '@aws-lambda-powertools/commons/types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { GetDocumentTextDetectionCommand, TextractClient } from '@aws-sdk/client-textract';
 import type { Block, GetDocumentTextDetectionCommandOutput } from '@aws-sdk/client-textract';
+import { GetDocumentTextDetectionCommand, TextractClient } from '@aws-sdk/client-textract';
 import type { Context, Handler } from 'aws-lambda';
 
 interface TextractProcessorEvent {

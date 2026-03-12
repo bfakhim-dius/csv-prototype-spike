@@ -16,8 +16,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { RuntimeConfig } from ':wwpse-anz-coronator/common-constructs';
-import { type IRuntimeBackendConfig, RuntimeBackendConfigKey } from ':wwpse-anz-coronator/common-types';
+import { RuntimeConfig } from ':ccov-smartbrief/common-constructs';
+import { type IRuntimeBackendConfig, RuntimeBackendConfigKey } from ':ccov-smartbrief/common-types';
 import { CfnOutput, RemovalPolicy } from 'aws-cdk-lib';
 import { AttributeType, BillingMode, Table, TableEncryption } from 'aws-cdk-lib/aws-dynamodb';
 import type { IKey } from 'aws-cdk-lib/aws-kms';

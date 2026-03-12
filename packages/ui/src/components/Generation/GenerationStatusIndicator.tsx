@@ -16,9 +16,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Generation, GenerationStatus } from ':wwpse-anz-coronator/common-types';
-import { StatusIndicator } from '@cloudscape-design/components';
+import type { Generation, GenerationStatus } from ':ccov-smartbrief/common-types';
 import type { StatusIndicatorProps } from '@cloudscape-design/components';
+import { StatusIndicator } from '@cloudscape-design/components';
 
 export const GenerationStatusIndicators: Record<keyof typeof GenerationStatus, StatusIndicatorProps.Type> = {
   NOT_PROCESSED: 'pending',

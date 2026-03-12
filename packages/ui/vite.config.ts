@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
+import tanstackRouter from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 /// <reference types='vitest' />
 import { defineConfig } from 'vite';
@@ -54,7 +54,13 @@ export default defineConfig(() => ({
     port: 4300,
     host: 'localhost',
   },
-  plugins: [react(), TanStackRouterVite(), tsconfigPaths()],
+  plugins: [react(), tanstackRouter(), tsconfigPaths({ projects: ['../../tsconfig.base.json'] })],
+  resolve: {
+    alias: {
+      // Ensure AWS SDK uses browser runtime configuration for UI
+      './runtimeConfig': './runtimeConfig.browser',
+    },
+  },
   build: {
     outDir: '../../dist/packages/ui',
     emptyOutDir: true,

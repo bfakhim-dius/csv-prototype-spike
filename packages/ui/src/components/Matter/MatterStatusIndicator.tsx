@@ -16,9 +16,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Matter, MatterStatus } from ':wwpse-anz-coronator/common-types';
-import { StatusIndicator } from '@cloudscape-design/components';
+import type { Matter, MatterStatus } from ':ccov-smartbrief/common-types';
 import type { StatusIndicatorProps } from '@cloudscape-design/components';
+import { StatusIndicator } from '@cloudscape-design/components';
 
 export const MatterStatusIndicators: Record<keyof typeof MatterStatus, StatusIndicatorProps.Type> = {
   NOT_PROCESSED: 'pending',

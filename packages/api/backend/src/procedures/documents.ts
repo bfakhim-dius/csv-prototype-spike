@@ -19,20 +19,19 @@
 import {
   DocumentStatus,
   DocumentType,
-  PreprocessedDocuments,
   documentPath,
+  PreprocessedDocuments,
   processedPath,
-} from ':wwpse-anz-coronator/common-types';
-import { serviceProcedure, t } from '../init.js';
-import { DocumentService } from '../services/document-service.js';
-
+} from ':ccov-smartbrief/common-types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { DeleteObjectCommand, GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { createPresignedPost } from '@aws-sdk/s3-presigned-post';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { z } from 'zod';
+import { serviceProcedure, t } from '../init.js';
 import { loadAppConfig } from '../load-app-config.js';
+import { DocumentService } from '../services/document-service.js';
 
 const config = await loadAppConfig();
 
@@ -41,16 +40,16 @@ const tracer = new Tracer();
 const s3Client = tracer.captureAWSv3Client(new S3Client());
 
 const documentOutputSchema = z.object({
-  id: z.string().uuid(),
-  matterId: z.string().uuid(),
+  id: z.uuid(),
+  matterId: z.uuid(),
   fileName: z.string(),
   fileType: z.string(),
   fileSize: z.number(),
   description: z.string(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  type: z.nativeEnum(DocumentType),
-  status: z.nativeEnum(DocumentStatus),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+  type: z.enum(DocumentType),
+  status: z.enum(DocumentStatus),
 });
 
 const documentOutputWithUploadUrlSchema = z.object({
@@ -82,13 +81,13 @@ export const documents = t.router({
   create: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
+        matterId: z.uuid(),
         fileName: z.string(),
         fileType: z.string(),
         fileSize: z.number(),
         description: z.string().default(''),
-        type: z.nativeEnum(DocumentType),
-        status: z.nativeEnum(DocumentStatus).default(DocumentStatus.NOT_PROCESSED),
+        type: z.enum(DocumentType),
+        status: z.enum(DocumentStatus).default(DocumentStatus.NOT_PROCESSED),
       }),
     )
     .output(documentOutputWithUploadUrlSchema)
@@ -105,9 +104,9 @@ export const documents = t.router({
   get: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        id: z.string().uuid(),
-        type: z.nativeEnum(DocumentType).optional(),
+        matterId: z.uuid(),
+        id: z.uuid(),
+        type: z.enum(DocumentType).optional(),
       }),
     )
     .output(documentOutputSchema)
@@ -116,11 +115,11 @@ export const documents = t.router({
   update: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        id: z.string().uuid(),
+        matterId: z.uuid(),
+        id: z.uuid(),
         description: z.string(),
-        type: z.nativeEnum(DocumentType),
-        status: z.nativeEnum(DocumentStatus).optional(),
+        type: z.enum(DocumentType),
+        status: z.enum(DocumentStatus).optional(),
       }),
     )
     .output(documentOutputSchema)
@@ -130,8 +129,8 @@ export const documents = t.router({
   delete: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        id: z.string().uuid(),
+        matterId: z.uuid(),
+        id: z.uuid(),
       }),
     )
     .output(documentOutputSchema)
@@ -154,8 +153,8 @@ export const documents = t.router({
   list: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        type: z.nativeEnum(DocumentType).optional(),
+        matterId: z.uuid(),
+        type: z.enum(DocumentType).optional(),
         internal: z.boolean().optional(),
         limit: z.number().optional(),
       }),
@@ -169,8 +168,8 @@ export const documents = t.router({
   generateDownloadUrl: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        id: z.string().uuid(),
+        matterId: z.uuid(),
+        id: z.uuid(),
         dispositon: z.enum(['attachment']).optional(),
         raw: z.boolean().default(true),
       }),
@@ -198,7 +197,7 @@ export const documents = t.router({
     }),
 
   clean: serviceProcedure
-    .input(z.object({ matterId: z.string().uuid(), documentIndexId: z.string().uuid() }))
+    .input(z.object({ matterId: z.uuid(), documentIndexId: z.uuid() }))
     .mutation(async ({ input: { matterId, documentIndexId } }) =>
       DocumentService.injectCleanBrief({ matterId, documentIndexId }),
     ),

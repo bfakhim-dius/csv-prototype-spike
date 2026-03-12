@@ -17,6 +17,16 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import {
+  type ConflictResolution,
+  type Document,
+  DocumentType,
+  type Generation,
+  GenerationStatus,
+  GenerationType,
+  type Matter,
+  type Variant,
+} from ':ccov-smartbrief/common-types';
+import {
   Button,
   Container,
   ExpandableSection,
@@ -28,20 +38,9 @@ import {
   Table,
   ToggleButton,
 } from '@cloudscape-design/components';
-import { Fragment, useEffect, useState } from 'react';
-
-import {
-  type ConflictResolution,
-  type Document,
-  DocumentType,
-  type Generation,
-  GenerationStatus,
-  GenerationType,
-  type Matter,
-  type Variant,
-} from ':wwpse-anz-coronator/common-types';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
+import { Fragment, useEffect, useState } from 'react';
 import { useApi, useApiClient } from '../../hooks/useApi';
 import { PdfPageLink } from '../Document/PDFPageLink';
 

@@ -16,16 +16,16 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { MatterStatus } from ':wwpse-anz-coronator/common-types';
+import { MatterStatus } from ':ccov-smartbrief/common-types';
 import { z } from 'zod';
 import { serviceProcedure, t } from '../init.js';
 import { MatterService } from '../services/matter-service.js';
 
 const matterOutputSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   name: z.string(),
   description: z.string(),
-  status: z.nativeEnum(MatterStatus),
+  status: z.enum(MatterStatus),
   outline: z.object({
     firstName: z.string(),
     lastName: z.string(),
@@ -37,8 +37,8 @@ const matterOutputSchema = z.object({
     gender: z.string(),
     snok: z.string(),
   }),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
 });
 
 const matterOutlineSchema = z.object({
@@ -60,7 +60,7 @@ export const matters = t.router({
       z.object({
         name: z.string(),
         description: z.string().default(''),
-        status: z.nativeEnum(MatterStatus).default(MatterStatus.NOT_PROCESSED),
+        status: z.enum(MatterStatus).default(MatterStatus.NOT_PROCESSED),
         outline: matterOutlineSchema.optional().default({
           firstName: '',
           lastName: '',
@@ -81,7 +81,7 @@ export const matters = t.router({
   get: serviceProcedure
     .input(
       z.object({
-        id: z.string().uuid(),
+        id: z.uuid(),
       }),
     )
     .output(matterOutputSchema)
@@ -91,10 +91,10 @@ export const matters = t.router({
   update: serviceProcedure
     .input(
       z.object({
-        id: z.string().uuid(),
+        id: z.uuid(),
         name: z.string(),
         description: z.string(),
-        status: z.nativeEnum(MatterStatus),
+        status: z.enum(MatterStatus),
         outline: matterOutlineSchema,
       }),
     )
@@ -102,12 +102,12 @@ export const matters = t.router({
     .mutation(async ({ input }) => MatterService.updateMatter(input)),
 
   archive: serviceProcedure
-    .input(z.object({ id: z.string().uuid() }))
+    .input(z.object({ id: z.uuid() }))
     .output(matterOutputSchema)
     .mutation(async ({ input }) => MatterService.archiveMatter(input.id)),
 
   delete: serviceProcedure
-    .input(z.object({ id: z.string().uuid() }))
+    .input(z.object({ id: z.uuid() }))
     .output(matterOutputSchema)
     .mutation(async ({ input }) => MatterService.deleteMatter(input.id)),
 

@@ -16,22 +16,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-export * from './models/dynamodb.js';
-
+export * from './config/runtime-backend-config.js';
+export * from './config/runtime-ui-config.js';
+export * from './generation/document-types.js';
 export * from './generation/generation-dependencies.js';
 export * from './generation/graph.js';
-export * from './generation/document-types.js';
 export * from './generation/page-marker.js';
 export * from './generation/suppress-summary.js';
-
-export * from './models/matter.js';
+export * from './models/conflict-resolution.js';
 export * from './models/document.js';
+export * from './models/dynamodb.js';
 export * from './models/generation.js';
 export * from './models/generation-partial.js';
-export * from './models/conflict-resolution.js';
-
-export * from './config/runtime-ui-config.js';
-export * from './config/runtime-backend-config.js';
+export * from './models/matter.js';
 export * from './tools/conflictsToolInput.js';
 export { default as ConflictsToolSchema } from './tools/conflictsToolInput.json';
 export * from './tools/matterCreateToolInput.js';

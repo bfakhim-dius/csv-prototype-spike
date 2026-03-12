@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { APP_NAME, type IRuntimeBackendConfig } from ':wwpse-anz-coronator/common-types';
+import { APP_NAME, type IRuntimeBackendConfig } from ':ccov-smartbrief/common-types';
 import { getAppConfig } from '@aws-lambda-powertools/parameters/appconfig';
 
 export const loadAppConfig = async (key = 'RuntimeConfig'): Promise<IRuntimeBackendConfig> =>

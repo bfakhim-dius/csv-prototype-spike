@@ -18,9 +18,9 @@
 
 import { useQueryClient } from '@tanstack/react-query';
 import {
+  createTRPCClient,
   type HTTPBatchLinkOptions,
   type HTTPLinkOptions,
-  createTRPCClient,
   httpBatchLink,
   httpLink,
   splitLink,

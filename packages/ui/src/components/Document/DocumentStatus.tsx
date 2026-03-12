@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { DocumentStatus as DocumentStatusEnum } from ':wwpse-anz-coronator/common-types';
+import { DocumentStatus as DocumentStatusEnum } from ':ccov-smartbrief/common-types';
 import StatusIndicator from '@cloudscape-design/components/status-indicator';
 
 interface DocumentStatusProps {

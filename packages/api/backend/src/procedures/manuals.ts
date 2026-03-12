@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { CORONIAL_LAW_PRACTICE_MANUAL_NAME, MANUALS } from ':wwpse-anz-coronator/common-types';
+import { CORONIAL_LAW_PRACTICE_MANUAL_NAME, MANUALS } from ':ccov-smartbrief/common-types';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';

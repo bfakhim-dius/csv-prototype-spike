@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { DocumentType } from ':wwpse-anz-coronator/common-types';
+import { DocumentType } from ':ccov-smartbrief/common-types';
 import {
   Alert,
   Box,

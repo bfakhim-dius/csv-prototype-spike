@@ -16,13 +16,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { type IRuntimeUiConfig, RuntimeUiConfigKey } from ':wwpse-anz-coronator/common-types';
+import { type IRuntimeUiConfig, RuntimeUiConfigKey } from ':ccov-smartbrief/common-types';
 import { CfnJson, CfnOutput, RemovalPolicy, Token } from 'aws-cdk-lib';
 import { Key } from 'aws-cdk-lib/aws-kms';
 import { BlockPublicAccess, Bucket, BucketEncryption, type IBucket, ObjectOwnership } from 'aws-cdk-lib/aws-s3';
 import { BucketDeployment, Source } from 'aws-cdk-lib/aws-s3-deployment';
 import { Construct } from 'constructs';
 import { RuntimeConfig } from './runtime-config.js';
+
 const DEFAULT_RUNTIME_CONFIG_FILENAME = 'runtime-config.json';
 
 export interface StaticWebsiteProps {

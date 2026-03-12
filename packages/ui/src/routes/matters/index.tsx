@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Box, Button, Container, ContentLayout, Header, SpaceBetween } from '@cloudscape-design/components';
+import { Button, ContentLayout, Header, SpaceBetween } from '@cloudscape-design/components';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { ListMatters } from '../../components/Matter/MattersList';
 

@@ -3,10 +3,7 @@
   "editor.inlayHints.enabled": "offUnlessPressed",
   "editor.tabSize": 2,
   "editor.codeActionsOnSave": {
-    "source.addMissingImports.ts": "explicit",
-    "source.fixAll.ts": "explicit",
-    "quickfix.biome": "explicit",
-    "source.organizeImports.biome": "explicit"
+    "source.fixAll.biome": "explicit"
   },
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "biomejs.biome",

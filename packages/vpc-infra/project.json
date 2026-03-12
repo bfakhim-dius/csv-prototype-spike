@@ -1,5 +1,5 @@
 {
-  "name": "@wwpse-anz-coronator/vpc-infra",
+  "name": "@ccov-smartbrief/vpc-infra",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/vpc-infra/src",
   "projectType": "application",
@@ -50,19 +50,17 @@
       }
     },
     "test": {
-      "executor": "@nx/vite:test",
+      "executor": "@nx/vitest:test",
       "outputs": ["{options.reportsDirectory}"],
       "options": {
         "reportsDirectory": "../../coverage/packages/vpc-infra"
       }
     },
     "lint": {
-      "executor": "@gitopslovers/nx-biome:biome-lint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": ["packages/vpc-infra/src/"],
-        "write": false,
-        "unsafe": false
+        "command": "biome check src/",
+        "cwd": "{projectRoot}"
       }
     }
   }

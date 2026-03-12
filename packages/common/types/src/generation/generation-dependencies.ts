@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { type Document, DocumentType } from '../models/document.js';
+import { DocumentType } from '../models/document.js';
 import {
   type ChatGenerationType,
   type ComputedGenerationType,

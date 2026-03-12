@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { GenerationStatus } from ':wwpse-anz-coronator/common-types';
+import type { GenerationStatus } from ':ccov-smartbrief/common-types';
 import type { Table } from 'aws-cdk-lib/aws-dynamodb';
 import type { IVpc, SubnetSelection } from 'aws-cdk-lib/aws-ec2';
 import type { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';

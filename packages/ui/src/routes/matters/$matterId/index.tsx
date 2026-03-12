@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { createFileRoute, stripSearchParams } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import { MatterDetails } from '../../../components/Matter/MatterDetails';
 
 export const Route = createFileRoute('/matters/$matterId/')({

@@ -1,18 +1,12 @@
 {
-  "name": "@wwpse-anz-coronator/common-constructs",
+  "name": "@ccov-smartbrief/common-constructs",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/common/constructs/src",
   "projectType": "library",
   "tags": [],
   "targets": {
     "build": {
-      "dependsOn": [
-        "lint",
-        "compile",
-        "test",
-        "@wwpse-anz-coronator/api-backend:build",
-        "@wwpse-anz-coronator/ui:build"
-      ]
+      "dependsOn": ["lint", "compile", "test", "@ccov-smartbrief/api-backend:build", "@ccov-smartbrief/ui:build"]
     },
     "compile": {
       "executor": "nx:run-commands",
@@ -23,19 +17,17 @@
       }
     },
     "test": {
-      "executor": "@nx/vite:test",
+      "executor": "@nx/vitest:test",
       "outputs": ["{options.reportsDirectory}"],
       "options": {
         "reportsDirectory": "../../../coverage/packages/common/constructs"
       }
     },
     "lint": {
-      "executor": "@gitopslovers/nx-biome:biome-lint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": ["packages/common/constructs/src/"],
-        "write": false,
-        "unsafe": false
+        "command": "biome check src/",
+        "cwd": "{projectRoot}"
       }
     }
   }

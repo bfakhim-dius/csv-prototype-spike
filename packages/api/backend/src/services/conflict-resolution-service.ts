@@ -22,7 +22,7 @@ import {
   type Document,
   GenerationStatus,
   GenerationType,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Tracer } from '@aws-lambda-powertools/tracer';
 import { loadAppConfig } from '../load-app-config.js';

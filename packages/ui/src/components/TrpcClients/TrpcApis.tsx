@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { AppRouter as ApiAppRouter, Context as ApiContext } from ':wwpse-anz-coronator/api-backend';
+import type { AppRouter as ApiAppRouter, Context as ApiContext } from ':ccov-smartbrief/api-backend';
 import { createTrpcClientProvider } from './TrpcProvider';
 export default {
   Api: createTrpcClientProvider<ApiAppRouter, ApiContext>(),

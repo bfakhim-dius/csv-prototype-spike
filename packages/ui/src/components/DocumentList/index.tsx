@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Document } from ':wwpse-anz-coronator/common-types';
+import type { Document } from ':ccov-smartbrief/common-types';
 import { Alert, Box, Button, Header, Modal, SpaceBetween, Table } from '@cloudscape-design/components';
 import StatusIndicator from '@cloudscape-design/components/status-indicator';
 import { useMutation, useQuery } from '@tanstack/react-query';

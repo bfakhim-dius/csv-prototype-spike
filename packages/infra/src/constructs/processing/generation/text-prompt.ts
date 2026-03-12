@@ -18,15 +18,14 @@
 
 import * as fs from 'node:fs';
 import * as url from 'node:url';
-import { bedrock } from '@cdklabs/generative-ai-cdk-constructs';
-import type { FoundationModelIdentifier } from 'aws-cdk-lib/aws-bedrock';
+import * as bedrock from '@aws-cdk/aws-bedrock-alpha';
 import type { Construct } from 'constructs';
 import { PROMPT_VARIABLE_KEYS } from './prompt-variables.js';
 
 interface PromptProps {
   stage: string;
   appName: string;
-  model: FoundationModelIdentifier;
+  model: bedrock.CrossRegionInferenceProfile;
 }
 
 export class TextPrompt extends bedrock.Prompt {
@@ -35,24 +34,20 @@ export class TextPrompt extends bedrock.Prompt {
     id: string,
     props: Omit<bedrock.PromptProps, 'promptName' | 'defaultVariant'> & PromptProps,
   ) {
+    const promptText = fs.readFileSync(url.fileURLToPath(new URL(`prompts/text/${id}.txt`, import.meta.url)), 'utf-8');
+
+    const variant = bedrock.PromptVariant.text({
+      variantName: 'default',
+      model: props.model,
+      promptText: promptText,
+      promptVariables: PROMPT_VARIABLE_KEYS,
+    });
+
     super(scope, id, {
       ...props,
       promptName: `${props.stage}-${props.appName}-${id}`,
-      variants: [
-        {
-          name: 'default',
-          templateType: bedrock.PromptTemplateType.TEXT,
-          templateConfiguration: {
-            text: {
-              text: fs.readFileSync(url.fileURLToPath(new URL(`prompts/text/${id}.txt`, import.meta.url)), 'utf-8'),
-              // https://aws.amazon.com/blogs/machine-learning/effectively-use-prompt-caching-on-amazon-bedrock/
-              // cachePoint: {type: 'default'}
-              inputVariables: PROMPT_VARIABLE_KEYS.map((name) => ({ name })),
-            },
-          },
-          modelId: props.model.modelId,
-        },
-      ],
+      defaultVariant: variant,
+      variants: [variant],
     });
   }
 }

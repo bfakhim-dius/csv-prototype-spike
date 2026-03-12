@@ -16,15 +16,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import TrpcClientProviders from './components/TrpcClients';
-import QueryClientProvider from './components/QueryClientProvider';
-import CognitoAuth from './components/CognitoAuth';
-import RuntimeConfigProvider from './components/RuntimeConfig';
-import React from 'react';
-import { createRoot } from 'react-dom/client';
 import { I18nProvider } from '@cloudscape-design/components/i18n';
 import messages from '@cloudscape-design/components/i18n/messages/all.en';
-import { RouterProvider, createRouter } from '@tanstack/react-router';
+import { createRouter, RouterProvider } from '@tanstack/react-router';
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import CognitoAuth from './components/CognitoAuth';
+import QueryClientProvider from './components/QueryClientProvider';
+import RuntimeConfigProvider from './components/RuntimeConfig';
+import TrpcClientProviders from './components/TrpcClients';
 import { routeTree } from './routeTree.gen';
 
 import '@cloudscape-design/global-styles/index.css';

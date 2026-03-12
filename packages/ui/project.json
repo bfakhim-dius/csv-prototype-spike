@@ -1,5 +1,5 @@
 {
-  "name": "@wwpse-anz-coronator/ui",
+  "name": "@ccov-smartbrief/ui",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/ui/src",
   "projectType": "application",
@@ -49,14 +49,14 @@
       "executor": "@nx/vite:preview-server",
       "defaultConfiguration": "development",
       "options": {
-        "buildTarget": "@wwpse-anz-coronator/ui:build"
+        "buildTarget": "@ccov-smartbrief/ui:build"
       },
       "configurations": {
         "development": {
-          "buildTarget": "@wwpse-anz-coronator/ui:build:development"
+          "buildTarget": "@ccov-smartbrief/ui:build:development"
         },
         "production": {
-          "buildTarget": "@wwpse-anz-coronator/ui:build:production"
+          "buildTarget": "@ccov-smartbrief/ui:build:production"
         }
       }
     },
@@ -64,15 +64,15 @@
       "executor": "@nx/vite:dev-server",
       "defaultConfiguration": "development",
       "options": {
-        "buildTarget": "@wwpse-anz-coronator/ui:build"
+        "buildTarget": "@ccov-smartbrief/ui:build"
       },
       "configurations": {
         "development": {
-          "buildTarget": "@wwpse-anz-coronator/ui:build:development",
+          "buildTarget": "@ccov-smartbrief/ui:build:development",
           "hmr": true
         },
         "production": {
-          "buildTarget": "@wwpse-anz-coronator/ui:build:production",
+          "buildTarget": "@ccov-smartbrief/ui:build:production",
           "hmr": false
         }
       }
@@ -81,24 +81,24 @@
       "executor": "@nx/web:file-server",
       "dependsOn": ["build"],
       "options": {
-        "buildTarget": "@wwpse-anz-coronator/ui:build",
+        "buildTarget": "@ccov-smartbrief/ui:build",
         "spa": true
       }
     },
     "test": {
-      "executor": "@nx/vite:test",
+      "executor": "@nx/vitest:test",
       "outputs": ["{options.reportsDirectory}"],
       "options": {
         "reportsDirectory": "../../coverage/packages/ui"
       }
     },
     "lint": {
-      "executor": "@gitopslovers/nx-biome:biome-lint",
+      "executor": "nx:run-commands",
+      "cache": true,
       "outputs": ["{options.outputFile}"],
       "options": {
-        "lintFilePatterns": ["packages/ui/src/"],
-        "write": false,
-        "unsafe": false
+        "command": "biome check .",
+        "cwd": "{projectRoot}"
       }
     }
   }

@@ -24,7 +24,7 @@ import {
   GenerationType,
   type Matter,
   type MatterOutline,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 import LoadingBar from '@cloudscape-design/chat-components/loading-bar';
 import {
   Alert,

@@ -17,9 +17,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import {
+  createTRPCClient,
   type HTTPBatchLinkOptions,
   type HTTPLinkOptions,
-  createTRPCClient,
   httpBatchLink,
   httpLink,
   splitLink,

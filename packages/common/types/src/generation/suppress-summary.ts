@@ -16,7 +16,6 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import _, { sum } from 'lodash';
 import { DocumentSection, type TableOfContents } from '../tools/tableOfContentsToolInput.js';
 import { PAGE_DELIMITER, PAGE_MARKER } from './page-marker.js';
 
@@ -33,7 +32,7 @@ export const suppressSummary = (data: TableOfContents, text: string): string => 
 
   let i = 0;
   do {
-    const pageNum = Number.parseInt(parts[i]);
+    const pageNum = Number.parseInt(parts[i], 10);
     pages.push(...[PAGE_MARKER(pageNum), summaryPages.includes(pageNum) ? '\n' : parts[i + 1]]);
     i += 2;
   } while (i < parts.length);

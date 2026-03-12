@@ -59,7 +59,9 @@ export const useSigV4 = () => {
       }
 
       const credentialsFromCognitoIdentityPool = fromCognitoIdentityPool({
-        client: new CognitoIdentityClient({ region: cognitoProps.region }),
+        clientConfig: {
+          region: cognitoProps.region,
+        },
         identityPoolId: cognitoProps.identityPoolId,
         logins: {
           [`cognito-idp.${cognitoProps.region}.amazonaws.com/${cognitoProps.userPoolId}`]: user.id_token,

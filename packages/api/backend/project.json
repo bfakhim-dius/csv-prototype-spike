@@ -1,5 +1,5 @@
 {
-  "name": "@wwpse-anz-coronator/api-backend",
+  "name": "@ccov-smartbrief/api-backend",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/api/backend/src",
   "projectType": "library",
@@ -38,19 +38,17 @@
       }
     },
     "test": {
-      "executor": "@nx/vite:test",
+      "executor": "@nx/vitest:test",
       "outputs": ["{options.reportsDirectory}"],
       "options": {
         "reportsDirectory": "../../../coverage/packages/api/backend"
       }
     },
     "lint": {
-      "executor": "@gitopslovers/nx-biome:biome-lint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": ["packages/api/backend/src/"],
-        "write": false,
-        "unsafe": false
+        "command": "biome check src/",
+        "cwd": "{projectRoot}"
       }
     },
     "cli": {

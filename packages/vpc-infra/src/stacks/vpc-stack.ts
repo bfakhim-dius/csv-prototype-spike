@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Principal, SecureBucket, SecureKey } from ':wwpse-anz-coronator/common-constructs';
+import { Principal, SecureBucket, SecureKey } from ':ccov-smartbrief/common-constructs';
 import { Aws, CfnOutput, type RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
 import {
   FlowLogDestination,

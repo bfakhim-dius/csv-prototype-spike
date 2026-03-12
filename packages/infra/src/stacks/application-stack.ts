@@ -22,13 +22,13 @@ import {
   UiThroughApiGateway,
   UserIdentity,
   VerifiedAccess,
-} from ':wwpse-anz-coronator/common-constructs';
+} from ':ccov-smartbrief/common-constructs';
 import {
   type IRuntimeBackendConfig,
   type IRuntimeUiConfig,
   RuntimeBackendConfigKey,
   RuntimeUiConfigKey,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 import { Annotations, CfnOutput, Duration, type RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
 import { EndpointType } from 'aws-cdk-lib/aws-apigateway';
 import {

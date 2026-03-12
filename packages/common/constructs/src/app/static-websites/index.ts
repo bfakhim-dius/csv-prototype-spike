@@ -17,4 +17,4 @@
 // SPDX-License-Identifier: Apache-2.0
 
 export * from './ui.js';
-export * from './ui-through-api-gateway.js'
+export * from './ui-through-api-gateway.js';

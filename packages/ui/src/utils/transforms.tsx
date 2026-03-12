@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { CORONIAL_LAW_PRACTICE_MANUAL_NAME } from ':wwpse-anz-coronator/common-types';
+import { CORONIAL_LAW_PRACTICE_MANUAL_NAME } from ':ccov-smartbrief/common-types';
 import { Button, Popover } from '@cloudscape-design/components';
 import type { UseMutationResult } from '@tanstack/react-query';
 import type { TRPCClientErrorLike } from '@trpc/client';

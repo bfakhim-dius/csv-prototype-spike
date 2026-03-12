@@ -16,8 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { type IRuntimeUiConfig, RuntimeUiConfigKey } from ':wwpse-anz-coronator/common-types';
-import { IdentityPool, UserPoolAuthenticationProvider } from '@aws-cdk/aws-cognito-identitypool-alpha';
+import { type IRuntimeUiConfig, RuntimeUiConfigKey } from ':ccov-smartbrief/common-types';
 import { CfnOutput, Duration, Lazy, type RemovalPolicy, Stack } from 'aws-cdk-lib';
 import {
   AccountRecovery,
@@ -29,6 +28,7 @@ import {
   UserPool,
   type UserPoolClient,
 } from 'aws-cdk-lib/aws-cognito';
+import { IdentityPool, UserPoolAuthenticationProvider } from 'aws-cdk-lib/aws-cognito-identitypool';
 import { Construct } from 'constructs';
 import { UiThroughApiGateway } from '../app/index.js';
 import { RuntimeConfig } from './runtime-config.js';

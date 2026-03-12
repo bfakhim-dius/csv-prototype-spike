@@ -16,21 +16,21 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { loadAppConfig, localClient } from ':wwpse-anz-coronator/api-backend';
+import { loadAppConfig, localClient } from ':ccov-smartbrief/api-backend';
 import {
   CORONIAL_LAW_PRACTICE_MANUAL_KEY,
   CORONIAL_LAW_PRACTICE_MANUAL_NAME,
   DocumentType,
   DocumentTypes,
+  documentPath,
   type Generation,
   GenerationDependencies,
   GenerationPartialStatus,
   GenerationStatus,
   ManualDocuments,
   PreprocessedDocuments,
-  documentPath,
   processedPath,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 import type { LambdaInterface } from '@aws-lambda-powertools/commons/types';
 import { Logger } from '@aws-lambda-powertools/logger';
 import { Tracer } from '@aws-lambda-powertools/tracer';
@@ -154,7 +154,7 @@ class Converse implements LambdaInterface {
 
     const encoder = new TextEncoder();
 
-    material.generationTypes.forEach((type) =>
+    material.generationTypes.forEach((type) => {
       localClient.generations.latest
         .query({ matterId: matter.id, type, status: GenerationStatus.PROCESSED })
         .then((gen) => gen ?? Promise.reject())
@@ -174,8 +174,8 @@ class Converse implements LambdaInterface {
             },
           });
         })
-        .catch(() => logger.debug('Rejected generation material: no generation text', { type })),
-    );
+        .catch(() => logger.debug('Rejected generation material: no generation text', { type }));
+    });
 
     const promptVariables = Object.fromEntries(
       Object.entries(PROMPT_VARIABLES).map(([k, v]) => [

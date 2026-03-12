@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { type IRuntimeUiConfig, RuntimeUiConfigKey } from ':wwpse-anz-coronator/common-types';
+import { type IRuntimeUiConfig, RuntimeUiConfigKey } from ':ccov-smartbrief/common-types';
 import { Annotations, CfnOutput, Duration, Stack } from 'aws-cdk-lib';
 import {
   AccessLogField,
@@ -31,9 +31,8 @@ import {
   ResponseType,
 } from 'aws-cdk-lib/aws-apigateway';
 import type { Certificate } from 'aws-cdk-lib/aws-certificatemanager';
-import { type IVpc, InterfaceVpcEndpoint } from 'aws-cdk-lib/aws-ec2';
-import { Grant, type IGrantable } from 'aws-cdk-lib/aws-iam';
-import { AnyPrincipal, Effect, PolicyDocument, PolicyStatement } from 'aws-cdk-lib/aws-iam';
+import { InterfaceVpcEndpoint, type IVpc } from 'aws-cdk-lib/aws-ec2';
+import { AnyPrincipal, Effect, Grant, type IGrantable, PolicyDocument, PolicyStatement } from 'aws-cdk-lib/aws-iam';
 import { Architecture, Code, Function as LambdaFunction, type Runtime, Tracing } from 'aws-cdk-lib/aws-lambda';
 import { LogGroup } from 'aws-cdk-lib/aws-logs';
 import { Construct, type IConstruct } from 'constructs';

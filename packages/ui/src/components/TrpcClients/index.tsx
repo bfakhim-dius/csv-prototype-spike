@@ -16,8 +16,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import TrpcClientProviders from './TrpcClientProviders';
 import _TrpcApis from './TrpcApis';
+import TrpcClientProviders from './TrpcClientProviders';
 
 export const TrpcApis = _TrpcApis;
 export default TrpcClientProviders;

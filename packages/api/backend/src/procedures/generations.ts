@@ -16,19 +16,19 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { GenerationStatus, GenerationType } from ':wwpse-anz-coronator/common-types';
+import { GenerationStatus, GenerationType } from ':ccov-smartbrief/common-types';
 import { z } from 'zod';
 import { serviceProcedure, t } from '../init.js';
 import { DocumentService } from '../services/document-service.js';
 import { GenerationService } from '../services/generation-service.js';
 
 const generationOutputSchema = z.object({
-  id: z.string().uuid(),
-  matterId: z.string().uuid(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  type: z.nativeEnum(GenerationType),
-  status: z.nativeEnum(GenerationStatus),
+  id: z.uuid(),
+  matterId: z.uuid(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+  type: z.enum(GenerationType),
+  status: z.enum(GenerationStatus),
   inputDocumentIds: z.array(z.string()),
   inputGenerationIds: z.array(z.string()),
   text: z.string(),
@@ -38,9 +38,9 @@ export const generations = t.router({
   create: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        type: z.nativeEnum(GenerationType),
-        status: z.nativeEnum(GenerationStatus).default(GenerationStatus.NOT_PROCESSED),
+        matterId: z.uuid(),
+        type: z.enum(GenerationType),
+        status: z.enum(GenerationStatus).default(GenerationStatus.NOT_PROCESSED),
         inputDocumentIds: z.array(z.string()).default([]),
         inputGenerationIds: z.array(z.string()).default([]),
         text: z.string().default(''),
@@ -53,8 +53,8 @@ export const generations = t.router({
   get: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        id: z.string().uuid(),
+        matterId: z.uuid(),
+        id: z.uuid(),
       }),
     )
     .output(generationOutputSchema)
@@ -64,9 +64,9 @@ export const generations = t.router({
   update: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        id: z.string().uuid(),
-        status: z.nativeEnum(GenerationStatus).optional(),
+        matterId: z.uuid(),
+        id: z.uuid(),
+        status: z.enum(GenerationStatus).optional(),
         inputDocumentIds: z.array(z.string()),
         inputGenerationIds: z.array(z.string()),
         text: z.string().optional(),
@@ -79,8 +79,8 @@ export const generations = t.router({
   delete: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        id: z.string().uuid(),
+        matterId: z.uuid(),
+        id: z.uuid(),
       }),
     )
     .output(generationOutputSchema)
@@ -90,9 +90,9 @@ export const generations = t.router({
   list: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        type: z.nativeEnum(GenerationType).optional(),
-        status: z.nativeEnum(GenerationStatus).optional(),
+        matterId: z.uuid(),
+        type: z.enum(GenerationType).optional(),
+        status: z.enum(GenerationStatus).optional(),
         limit: z.number().min(1).optional(),
       }),
     )
@@ -104,9 +104,9 @@ export const generations = t.router({
   latest: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        type: z.nativeEnum(GenerationType),
-        status: z.nativeEnum(GenerationStatus).optional(),
+        matterId: z.uuid(),
+        type: z.enum(GenerationType),
+        status: z.enum(GenerationStatus).optional(),
         limit: z.number().min(1).optional(),
       }),
     )
@@ -116,8 +116,8 @@ export const generations = t.router({
   allLatest: serviceProcedure
     .input(
       z.object({
-        matterId: z.string().uuid(),
-        status: z.nativeEnum(GenerationStatus).optional(),
+        matterId: z.uuid(),
+        status: z.enum(GenerationStatus).optional(),
         limit: z.number().min(1).optional(),
       }),
     )

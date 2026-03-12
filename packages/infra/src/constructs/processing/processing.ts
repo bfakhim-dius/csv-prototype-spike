@@ -16,13 +16,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Principal, RuntimeConfig, SecureBucket, SecureKey } from ':wwpse-anz-coronator/common-constructs';
+import { Principal, RuntimeConfig, SecureBucket, SecureKey } from ':ccov-smartbrief/common-constructs';
 import {
   type IRuntimeBackendConfig,
   type IRuntimeUiConfig,
   RuntimeBackendConfigKey,
   RuntimeUiConfigKey,
-} from ':wwpse-anz-coronator/common-types';
+} from ':ccov-smartbrief/common-types';
 import { Aws, CfnOutput, type RemovalPolicy, Stack } from 'aws-cdk-lib';
 import type { IVpc, SubnetSelection } from 'aws-cdk-lib/aws-ec2';
 import type { Function as LambdaFunction } from 'aws-cdk-lib/aws-lambda';

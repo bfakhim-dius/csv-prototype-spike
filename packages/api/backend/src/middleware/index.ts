@@ -23,11 +23,11 @@ import type { ILoggerContext } from './logger.js';
 import type { IMetricsContext } from './metrics.js';
 import type { ITracerContext } from './tracer.js';
 
+export * from './appconfig.js';
+export * from './error.js';
 export * from './logger.js';
 export * from './metrics.js';
 export * from './tracer.js';
-export * from './error.js';
-export * from './appconfig.js';
 
 export type IMiddlewareContext = CreateAWSLambdaContextOptions<APIGatewayProxyEventV2WithIAMAuthorizer> &
   ILoggerContext &

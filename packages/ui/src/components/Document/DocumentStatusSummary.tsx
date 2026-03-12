@@ -16,8 +16,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Document } from ':wwpse-anz-coronator/common-types';
-import { DocumentStatus } from ':wwpse-anz-coronator/common-types';
+import type { Document } from ':ccov-smartbrief/common-types';
+import { DocumentStatus } from ':ccov-smartbrief/common-types';
 import { Box, ColumnLayout, SpaceBetween } from '@cloudscape-design/components';
 import React from 'react';
 import { DocumentStatus as DocumentStatusComponent } from './DocumentStatus';
@@ -27,10 +27,13 @@ interface DocumentStatusSummaryProps {
 }
 
 export function DocumentStatusSummary({ documents }: DocumentStatusSummaryProps) {
-  const statusCounts = documents.reduce((acc, doc) => {
-    acc[doc.status] = (acc[doc.status] || 0) + 1;
-    return acc;
-  }, {} as Record<DocumentStatus, number>);
+  const statusCounts = documents.reduce(
+    (acc, doc) => {
+      acc[doc.status] = (acc[doc.status] || 0) + 1;
+      return acc;
+    },
+    {} as Record<DocumentStatus, number>,
+  );
 
   const statusItems = [
     {

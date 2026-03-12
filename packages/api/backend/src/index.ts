@@ -16,7 +16,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-export type { AppRouter } from './router.js';
-export type { Context } from './init.js';
 export * from './client/index.js';
+export type { Context } from './init.js';
 export { loadAppConfig } from './load-app-config.js';
+export type { AppRouter } from './router.js';

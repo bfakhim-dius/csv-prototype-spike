@@ -4,27 +4,27 @@ This library was generated with [@aws/nx-plugin](https://github.com/awslabs/nx-p
 
 ## Building
 
-Run `npx nx build @wwpse-anz-coronator/infra [--skip-nx-cache]` to build the application.
+Run `npx nx build @ccov-smartbrief/infra [--skip-nx-cache]` to build the application.
 
 ## Running unit tests
 
-Run `npx nx test @wwpse-anz-coronator/infra` to execute the unit tests via Vitest.
+Run `npx nx test @ccov-smartbrief/infra` to execute the unit tests via Vitest.
 
 ### Updating snapshots
 
 To update snapshots, run the following command:
 
-`npx nx test @wwpse-anz-coronator/infra --configuration=update-snapshot`
+`npx nx test @ccov-smartbrief/infra --configuration=update-snapshot`
 
 ## Run lint
 
-Run `npx nx lint @wwpse-anz-coronator/infra`
+Run `npx nx lint @ccov-smartbrief/infra`
 
 ### Fixable issues
 
 You can also automatically fix some lint errors by running the following command:
 
-`npx nx lint @wwpse-anz-coronator/infra --configuration=fix`
+`npx nx lint @ccov-smartbrief/infra --configuration=fix`
 
 ## Deploy to AWS
 
@@ -34,11 +34,11 @@ Run `npx tsx ./packages/infra/src/bootstrap/bootstrap.ts`. The `STAGE` environme
 
 ### Deploy all Stacks
 
-Run `npx nx deploy @wwpse-anz-coronator/infra --all`
+Run `npx nx deploy @ccov-smartbrief/infra --all`
 
 ### Deploy a single Stack
 
-Run `npx nx deploy @wwpse-anz-coronator/infra [stackName]`
+Run `npx nx deploy @ccov-smartbrief/infra [stackName]`
 
 ### Hotswap deployment
 
@@ -49,7 +49,7 @@ Use the --hotswap flag with the deploy target to attempt to update your AWS reso
 
 Currently hot swapping supports Lambda functions, Step Functions state machines, and Amazon ECS container images. The --hotswap flag also disables rollback (i.e., implies --no-rollback).
 
-Run `npx nx deploy @wwpse-anz-coronator/infra --hotswap --all`
+Run `npx nx deploy @ccov-smartbrief/infra --hotswap --all`
 
 ## Cfn Guard Suppressions
 
@@ -58,7 +58,7 @@ There may be instances where you want to suppress certain rules on resources. Yo
 ### Supress a rule on a given construct
 
 ```typescript
-import { suppressRule } from ':wwpse-anz-coronator/common-constructs';
+import { suppressRule } from ':ccov-smartbrief/common-constructs';
 
 ...
 // suppresses the RULE_NAME for the given construct.
@@ -68,7 +68,7 @@ suppressRule(construct, 'RULE_NAME');
 ### Supress a rule on a descendant construct
 
 ```typescript
-import { suppressRule } from ':wwpse-anz-coronator/common-constructs';
+import { suppressRule } from ':ccov-smartbrief/common-constructs';
 
 ...
 // Supresses the RULE_NAME for the construct or any of its descendants if it is an instance of Bucket

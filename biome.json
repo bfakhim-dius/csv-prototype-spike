@@ -1,8 +1,6 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.8.3/schema.json",
-  "organizeImports": {
-    "enabled": true
-  },
+  "$schema": "https://biomejs.dev/schemas/2.4.3/schema.json",
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -57,6 +55,6 @@
     }
   },
   "files": {
-    "ignore": ["packages/ui/src/routeTree.gen.ts"]
+    "includes": ["**", "!**/*.gen.ts"]
   }
 }
